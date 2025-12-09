@@ -34,17 +34,17 @@ files:
   icon.png:
     hash:
       algorithm: sha256
-      value: 622d1ee1e9e3e2c6567fcc7e41c5227aa419fce20fc216738a972d04c8622974
+      value: b5a29e08786493c4f8e2adf57f964350f08d133ec309ce90d01e06016316abc0
     template: icon.download
     kind: download
-    source: template://icon.png
+    source: https://assets.production.jabali.ai/7f7bdae7-86a7-4a18-baf3-561bfc08aaee/54b14eee-ea61-4b67-855f-355b45e84577
   poster.png:
     hash:
       algorithm: sha256
-      value: 198608c5e39d6ea5476bbeef2a03314e1bce1d505a123d8bb5f7465603a800ea
+      value: 29a559829f788648adc7ed559ad70d0125b1b2cd285861be50ef5e91b26de675
     template: poster.download
     kind: download
-    source: template://poster.png
+    source: https://assets.production.jabali.ai/7f7bdae7-86a7-4a18-baf3-561bfc08aaee/54b14eee-ea61-4b67-855f-355b45e84577
   project.godot:
     hash:
       algorithm: sha256
