@@ -16,6 +16,13 @@ extends CharacterBody3D
 @export var fire_rate: float = 0.3
 @export var bullet_spawn_offset: float = 1.5
 
+# Ammo and survival settings
+@export var max_ammo: int = 100
+@export var current_ammo: int = 30
+@export var magazine_size: int = 10
+@export var current_magazine: int = 10
+@export var reload_time: float = 2.0
+
 # Node references
 @onready var spring_arm: SpringArm3D = $SpringArm3D
 @onready var camera: Camera3D = $SpringArm3D/Camera3D
@@ -29,6 +36,7 @@ var is_sprinting: bool = false
 var is_aiming: bool = false
 var can_melee: bool = true
 var can_fire: bool = true
+var is_reloading: bool = false
 var mouse_delta: Vector2 = Vector2.ZERO
 var camera_rotation: Vector2 = Vector2.ZERO
 var frames_till_mouse_capture: int = 3 # Capture mouse on 3rd frame.
@@ -44,6 +52,11 @@ var player_colors: Array[Color] = [
 # Get the gravity from the project settings
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+# Signals for UI updates
+signal ammo_changed(current_mag: int, total_ammo: int)
+signal reload_started()
+signal reload_finished()
+
 
 func _ready() -> void:
 	# Capture mouse
@@ -55,6 +68,9 @@ func _ready() -> void:
 	# Setup melee hitbox
 	melee_hitbox.body_entered.connect(_on_melee_hit)
 	melee_hitbox.set_deferred("monitoring", false)
+
+	# Emit initial ammo state
+	ammo_changed.emit(current_magazine, current_ammo)
 	
 	# Wait for Human to be ready
 	if human_node:
@@ -153,11 +169,11 @@ func _physics_process(delta: float) -> void:
 		_update_animation_state(direction)
 	
 	# Handle melee attack
-	if Input.is_action_just_pressed("melee") and can_melee:
+	if Input.is_action_just_pressed("melee") and can_melee and not is_reloading:
 		perform_melee_attack()
 	
 	# Handle fire action
-	if Input.is_action_just_pressed("fire") and can_fire:
+	if Input.is_action_just_pressed("fire") and can_fire and not is_reloading:
 		fire_bullet()
 	
 	# Handle interact
@@ -165,8 +181,8 @@ func _physics_process(delta: float) -> void:
 		print("Interact!")
 	
 	# Handle reload
-	if Input.is_action_just_pressed("reload"):
-		print("Reload!")
+	if Input.is_action_just_pressed("reload") and not is_reloading:
+		reload_weapon()
 	
 	move_and_slide()
 	
@@ -305,10 +321,20 @@ func take_damage(amount: float) -> void:
 
 
 func fire_bullet() -> void:
-	if not bullet_scene or not can_fire:
+	if not bullet_scene or not can_fire or is_reloading:
+		return
+	
+	# Check if we have ammo in magazine
+	if current_magazine <= 0:
+		print("Out of ammo in magazine! Reload!")
+		# Play empty click sound here
 		return
 	
 	can_fire = false
+	
+	# Consume ammo
+	current_magazine -= 1
+	ammo_changed.emit(current_magazine, current_ammo)
 	
 	# Create bullet instance
 	var bullet = bullet_scene.instantiate()
@@ -330,11 +356,53 @@ func fire_bullet() -> void:
 	else:
 		bullet.global_position = spawn_position
 	
-	print("Fired bullet!")
+	print("Fired bullet! Ammo: ", current_magazine, "/", current_ammo)
+	
+	# Auto-reload if magazine empty
+	if current_magazine <= 0 and current_ammo > 0:
+		reload_weapon()
 	
 	# Fire rate cooldown
 	await get_tree().create_timer(fire_rate).timeout
 	can_fire = true
+
+
+func reload_weapon() -> void:
+	# Check if already reloading or magazine is full
+	if is_reloading or current_magazine >= magazine_size:
+		return
+	
+	# Check if we have ammo to reload
+	if current_ammo <= 0:
+		print("No ammo left to reload!")
+		return
+	
+	is_reloading = true
+	reload_started.emit()
+	print("Reloading...")
+	
+	# Wait for reload time
+	await get_tree().create_timer(reload_time).timeout
+	
+	# Calculate how many bullets to reload
+	var ammo_needed = magazine_size - current_magazine
+	var ammo_to_reload = min(ammo_needed, current_ammo)
+	
+	# Transfer ammo from reserve to magazine
+	current_magazine += ammo_to_reload
+	current_ammo -= ammo_to_reload
+	
+	is_reloading = false
+	reload_finished.emit()
+	ammo_changed.emit(current_magazine, current_ammo)
+	print("Reload complete! Ammo: ", current_magazine, "/", current_ammo)
+
+
+func add_ammo(amount: int) -> void:
+	current_ammo += amount
+	current_ammo = min(current_ammo, max_ammo)
+	ammo_changed.emit(current_magazine, current_ammo)
+	print("Picked up ", amount, " ammo. Total: ", current_ammo)
 
 
 ## Get forward direction - either human's facing or camera's facing
