@@ -1,0 +1,251 @@
+[gd_scene load_steps=4 format=3 uid="uid://dhgmk7xqrmyto"]
+
+[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1_1hud"]
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="2_2pause"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.15, 0.15, 0.15, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="UI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_1hud")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 320.0
+offset_bottom = 50.0
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AmmoLabel" type="Label" parent="."]
+layout_mode = 0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -80.0
+offset_right = -20.0
+offset_bottom = -50.0
+text = "Ammo: 30 / 120"
+horizontal_alignment = 2
+
+[node name="ScoreLabel" type="Label" parent="."]
+layout_mode = 0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 50.0
+text = "Score: 0"
+horizontal_alignment = 2
+
+[node name="EnemyCountLabel" type="Label" parent="."]
+layout_mode = 0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_top = 50.0
+offset_right = -20.0
+offset_bottom = 80.0
+text = "Enemies: 0"
+horizontal_alignment = 2
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("2_2pause")
+
+[node name="PausePanel" type="Panel" parent="PauseMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 200.0
+offset_bottom = 250.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="TitleLabel" type="Label" parent="PauseMenu/PausePanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 30.0
+offset_right = 100.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 32
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = 150.0
+theme_override_constants/separation = 20
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/PausePanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="PauseMenu/PausePanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="PauseMenu/PausePanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Quit to Desktop"
+
+[node name="SettingsPanel" type="Panel" parent="PauseMenu"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -300.0
+offset_right = 250.0
+offset_bottom = 300.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="TitleLabel" type="Label" parent="PauseMenu/SettingsPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 30.0
+offset_right = 100.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 32
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/SettingsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 200.0
+theme_override_constants/separation = 20
+
+[node name="MasterVolume" type="HBoxContainer" parent="PauseMenu/SettingsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MasterVolume"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 0)
+text = "Master Volume"
+
+[node name="Slider" type="HSlider" parent="PauseMenu/SettingsPanel/VBoxContainer/MasterVolume"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 80.0
+
+[node name="ValueLabel" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MasterVolume"]
+layout_mode = 2
+custom_minimum_size = Vector2(50, 0)
+text = "80%"
+
+[node name="SFXVolume" type="HBoxContainer" parent="PauseMenu/SettingsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/SFXVolume"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 0)
+text = "SFX Volume"
+
+[node name="Slider" type="HSlider" parent="PauseMenu/SettingsPanel/VBoxContainer/SFXVolume"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 80.0
+
+[node name="ValueLabel" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/SFXVolume"]
+layout_mode = 2
+custom_minimum_size = Vector2(50, 0)
+text = "80%"
+
+[node name="MusicVolume" type="HBoxContainer" parent="PauseMenu/SettingsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MusicVolume"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 0)
+text = "Music Volume"
+
+[node name="Slider" type="HSlider" parent="PauseMenu/SettingsPanel/VBoxContainer/MusicVolume"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 60.0
+
+[node name="ValueLabel" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MusicVolume"]
+layout_mode = 2
+custom_minimum_size = Vector2(50, 0)
+text = "60%"
+
+[node name="MouseSensitivity" type="HBoxContainer" parent="PauseMenu/SettingsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MouseSensitivity"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 0)
+text = "Mouse Sensitivity"
+
+[node name="Slider" type="HSlider" parent="PauseMenu/SettingsPanel/VBoxContainer/MouseSensitivity"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 50.0
+
+[node name="ValueLabel" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MouseSensitivity"]
+layout_mode = 2
+custom_minimum_size = Vector2(50, 0)
+text = "50%"
+
+[node name="BackButton" type="Button" parent="PauseMenu/SettingsPanel/VBoxContainer"]
+layout_mode = 2
+text = "Back"

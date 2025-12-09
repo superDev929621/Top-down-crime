@@ -1,0 +1,17 @@
+kind: GameTemplate
+engine: Godot@~4.4
+info:
+  name: Third Person Action Brawler
+  version: 0.0.5
+  description: Third Person Action Brawler basic template.
+  authors:
+    - name: Jabali AI
+      url: https://jabali.ai
+tags:
+  - 3D
+  - third person
+  - game
+  - Godot
+
+schemas: {}
+inputs: {}

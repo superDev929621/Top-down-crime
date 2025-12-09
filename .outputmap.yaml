@@ -1,0 +1,227 @@
+kind: output-map
+template: third-person-action-brawler@0.0.5
+files:
+  .gitignore:
+    hash:
+      algorithm: sha256
+      value: 01de132f3e798b75bd19e3a9a50fd54cee5a87074c6e25686aa41d9872f6d8c3
+    template: .gitignore
+    kind: file
+  .tmplignore:
+    hash:
+      algorithm: sha256
+      value: e369c41e5eb0eb649f68e7f18972bfc3e7ae018d847a131766b1ce0504e8f25a
+    template: .tmplignore
+    kind: file
+  README.md:
+    hash:
+      algorithm: sha256
+      value: 00ad3b10a5c56e1f57c4b195c7b6413b21216e325c1ca50ce918b32887eeca0b
+    template: README.md
+    kind: file
+  export_page.html:
+    hash:
+      algorithm: sha256
+      value: f3e35080c5d33539ba33a8449ec720290056461853e71097c6c36777e594001d
+    template: export_page.html
+    kind: file
+  export_presets.cfg:
+    hash:
+      algorithm: sha256
+      value: 9190eb2836d8d0bb9147e0d4f4d02d9d3fd7c20c99a326959d130d1302170ac2
+    template: export_presets.cfg
+    kind: file
+  icon.png:
+    hash:
+      algorithm: sha256
+      value: 622d1ee1e9e3e2c6567fcc7e41c5227aa419fce20fc216738a972d04c8622974
+    template: icon.download
+    kind: download
+    source: template://icon.png
+  poster.png:
+    hash:
+      algorithm: sha256
+      value: 198608c5e39d6ea5476bbeef2a03314e1bce1d505a123d8bb5f7465603a800ea
+    template: poster.download
+    kind: download
+    source: template://poster.png
+  project.godot:
+    hash:
+      algorithm: sha256
+      value: 94072bce12c128887e9476f6356a0146c1662a701a307ddcfc3c580ae6abf8f8
+    template: project.godot
+    kind: file
+  template.yaml:
+    hash:
+      algorithm: sha256
+      value: 49862f86a5dae67e35c1f8a5ecaafd1506fd032a1bb9f7e908d3382f9f1a9d81
+    template: template.yaml
+    kind: file
+  scenes/Bullet.tscn:
+    hash:
+      algorithm: sha256
+      value: be9e22e2aa334b838c01b2c3c42ed64b096b546c1ccd988bf80cf42c42bbbf68
+    template: scenes/Bullet.tscn
+    kind: file
+  scenes/Enemy.tscn:
+    hash:
+      algorithm: sha256
+      value: 0666b98b634dd8d75edf1b49b268164771e42cc67a8fa7d893919c36b3cb9e7a
+    template: scenes/Enemy.tscn
+    kind: file
+  scenes/Main.tscn:
+    hash:
+      algorithm: sha256
+      value: 30f5933cb5d0e5b62ac8bad552ddbb7a2e545aedf26a181b3d43f5f5c67ec44c
+    template: scenes/Main.tscn
+    kind: file
+  scenes/Player.tscn:
+    hash:
+      algorithm: sha256
+      value: 5d6784ac0da3ffcf9d94bdca89c451628a1fb7bbff1bd6810a51ef50adc8c4a4
+    template: scenes/Player.tscn
+    kind: file
+  scenes/UI.tscn:
+    hash:
+      algorithm: sha256
+      value: efda3109aaaa0405d2a76bc3002cf515607d943f594ec143b0a9611d02ced98f
+    template: scenes/UI.tscn
+    kind: file
+  scenes/human/Azul.material:
+    hash:
+      algorithm: sha256
+      value: f407f10a88320ffc6ba5f47d99481ccbefb274bc04d7ca4b4cf2243ccc21aba7
+    template: scenes/human/Azul.material
+    kind: file
+  scenes/human/Blanco.material:
+    hash:
+      algorithm: sha256
+      value: c386776127ddc773dabefb8d3553b231961c30f3ba893b8b09cdc528d2e9f2cd
+    template: scenes/human/Blanco.material
+    kind: file
+  scenes/human/Negro.material:
+    hash:
+      algorithm: sha256
+      value: e66fe951b47b2c9f8a6b903236fa49d0719ebabb6a1bad4b1fe18e018bf65113
+    template: scenes/human/Negro.material
+    kind: file
+  scenes/human/human.gd:
+    hash:
+      algorithm: sha256
+      value: 4725771b158df16efc129ccb51caf287846f6276c139e2e7bc06b62a53c35141
+    template: scenes/human/human.gd
+    kind: file
+  scenes/human/human.gd.uid:
+    hash:
+      algorithm: sha256
+      value: e42824c73a054f951385ed7eb6229f48911a664d3ed845ee8aa200aa37f4a566
+    template: scenes/human/human.gd.uid
+    kind: file
+  scenes/human/human.tscn:
+    hash:
+      algorithm: sha256
+      value: 1fc37fd0a99cb7bca82bf969874c1f64297e5a594249a163383eb34c05745b7b
+    template: scenes/human/human.tscn
+    kind: file
+  scenes/human/human_animation_player.tscn:
+    hash:
+      algorithm: sha256
+      value: d1c1f4db61f62a4f5b00cc39126c45e02f9aa1eb563611d1912402fce51b70b3
+    template: scenes/human/human_animation_player.tscn
+    kind: file
+  scenes/human/human_mesh.tres:
+    hash:
+      algorithm: sha256
+      value: 36a3fb2874ccf63862c1a69fe604942e6063ba07a8de6310cbd618a7d5056797
+    template: scenes/human/human_mesh.tres
+    kind: file
+  scenes/human/human_skin.tres:
+    hash:
+      algorithm: sha256
+      value: 37f608c0e805617ebf030f217fc01d7e9f010d5eb7706df8f311adf3f81c2ca7
+    template: scenes/human/human_skin.tres
+    kind: file
+  scripts/Bullet.gd:
+    hash:
+      algorithm: sha256
+      value: 4cdd836ed62bab7e8d1227594f5fef2bd66664431521b173161c52e6f71e5fee
+    template: scripts/Bullet.gd
+    kind: file
+  scripts/Bullet.gd.uid:
+    hash:
+      algorithm: sha256
+      value: d74ccf1f65c60574dea4ec3d3e801525b192130434b2650ac509332cc9e1ed30
+    template: scripts/Bullet.gd.uid
+    kind: file
+  scripts/Enemy.gd:
+    hash:
+      algorithm: sha256
+      value: de8b0fdd6fda87887ed1beda55d18cecb52b649ed2d1b41bb04ae4b5f3052338
+    template: scripts/Enemy.gd
+    kind: file
+  scripts/Enemy.gd.uid:
+    hash:
+      algorithm: sha256
+      value: b4b50d4390fd9deb8d7abbe0ae8c391ae4cdca739ece3552caa106372f77d610
+    template: scripts/Enemy.gd.uid
+    kind: file
+  scripts/EnemySpawner.gd:
+    hash:
+      algorithm: sha256
+      value: 7009f068cc4c55d8d32bc43cd5f2a76afeadc336a442b68022542d18082a2190
+    template: scripts/EnemySpawner.gd
+    kind: file
+  scripts/EnemySpawner.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 6c4992d359ea5da00e3767c3c218e867b2370de6b2ee0e6b84e3d7a9f30a66bc
+    template: scripts/EnemySpawner.gd.uid
+    kind: file
+  scripts/Health.gd:
+    hash:
+      algorithm: sha256
+      value: 58301d4fec38e60ce6a9b06e49577fbc3c848efe550d929c1f06d63b3b9379a2
+    template: scripts/Health.gd
+    kind: file
+  scripts/Health.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 744de532b5a8665a17c7bf26fd61f6579f0ac9e8d7f19f0db123daa94031089d
+    template: scripts/Health.gd.uid
+    kind: file
+  scripts/Player.gd:
+    hash:
+      algorithm: sha256
+      value: daa0d1998aa163b621789e5280ae1e3fd978e17bb883710ad24cdac83f16d155
+    template: scripts/Player.gd
+    kind: file
+  scripts/Player.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 6063a7880ef7dd9813d34b185f029207fe2ce7646a7995fd5ce7f733d76cd8fa
+    template: scripts/Player.gd.uid
+    kind: file
+  scripts/ui/HUD.gd:
+    hash:
+      algorithm: sha256
+      value: 689fd4ffb7e1116573590954cdb08180e5639168b7c123be8c34104b44f6f58b
+    template: scripts/ui/HUD.gd
+    kind: file
+  scripts/ui/HUD.gd.uid:
+    hash:
+      algorithm: sha256
+      value: cca8360a592908d8d15b7f4f1168aeeed57c493a38811c6b35c8f5ce0d9cabe5
+    template: scripts/ui/HUD.gd.uid
+    kind: file
+  scripts/ui/PauseMenu.gd:
+    hash:
+      algorithm: sha256
+      value: 96fd709d0b4fbcc1a9473d90be74ed244f4c3c357b445c9052317983f402b380
+    template: scripts/ui/PauseMenu.gd
+    kind: file
+  scripts/ui/PauseMenu.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 7c03ba5e8db5f4dc9b98be08aeac559edca8680bb3507e57ad9a95b9bf7b50de
+    template: scripts/ui/PauseMenu.gd.uid
+    kind: file
