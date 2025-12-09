@@ -33,16 +33,18 @@ func _ready() -> void:
 	if back_button:
 		back_button.pressed.connect(_on_back_pressed)
 	
-	# Connect slider signals
+	# Connect slider signals and initialize with saved values
 	if master_slider:
 		master_slider.value_changed.connect(_on_master_volume_changed)
 		master_slider.value = 80
 	if sfx_slider:
 		sfx_slider.value_changed.connect(_on_sfx_volume_changed)
-		sfx_slider.value = 80
+		# Load saved SFX volume (convert from 0-1 to 0-100)
+		sfx_slider.value = SaveData.sound_volume * 100.0
 	if music_slider:
 		music_slider.value_changed.connect(_on_music_volume_changed)
-		music_slider.value = 60
+		# Load saved music volume (convert from 0-1 to 0-100)
+		music_slider.value = SaveData.music_volume * 100.0
 	if sensitivity_slider:
 		sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
 		sensitivity_slider.value = 50
@@ -89,16 +91,20 @@ func _on_master_volume_changed(value: float) -> void:
 func _on_sfx_volume_changed(value: float) -> void:
 	if sfx_label:
 		sfx_label.text = str(int(value)) + "%"
-	# You can create an SFX bus in the project settings
-	# var db = linear_to_db(value / 100.0)
-	# AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), db)
+	# Update SFX volume via SoundManager
+	SoundManager.set_sfx_volume(value)
+	# Save to SaveData (convert from 0-100 to 0-1)
+	SaveData.sound_volume = value / 100.0
+	SaveData.save_game()
 
 func _on_music_volume_changed(value: float) -> void:
 	if music_label:
 		music_label.text = str(int(value)) + "%"
-	# You can create a Music bus in the project settings
-	# var db = linear_to_db(value / 100.0)
-	# AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), db)
+	# Update music volume via SoundManager
+	SoundManager.set_music_volume(value)
+	# Save to SaveData (convert from 0-100 to 0-1)
+	SaveData.music_volume = value / 100.0
+	SaveData.save_game()
 
 func _on_sensitivity_changed(value: float) -> void:
 	if sensitivity_label:

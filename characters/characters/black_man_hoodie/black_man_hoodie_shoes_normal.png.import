@@ -1,0 +1,39 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://b1jqudetmagng"
+path.s3tc="res://.godot/imported/black_man_hoodie_shoes_normal.png-21a826d8aafb6116d375b2edf87f66ad.s3tc.ctex"
+path.etc2="res://.godot/imported/black_man_hoodie_shoes_normal.png-21a826d8aafb6116d375b2edf87f66ad.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "e377342ebc33f19708f504ec303d910a"
+}
+
+[deps]
+
+source_file="res://characters/characters/black_man_hoodie/black_man_hoodie_shoes_normal.png"
+dest_files=["res://.godot/imported/black_man_hoodie_shoes_normal.png-21a826d8aafb6116d375b2edf87f66ad.s3tc.ctex", "res://.godot/imported/black_man_hoodie_shoes_normal.png-21a826d8aafb6116d375b2edf87f66ad.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=1
+roughness/src_normal="res://characters/man_black_hoodie/Male_black_hoodie_7.png"
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

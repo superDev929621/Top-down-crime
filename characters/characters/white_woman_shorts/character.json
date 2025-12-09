@@ -1,0 +1,19 @@
+{
+  "name": "white_woman_shorts",
+  "type": "CHARACTER_MODEL",
+  "description": "Woman; white; teenager; long hair tied in knot; top with long sleeves; short shorts; sneakers",
+  "tags": [
+	"human",
+	"female",
+	"average build",
+	"teen",
+	"stylized",
+	"civilian",
+	"modern",
+	"urban",
+	"casual"
+  ],
+  "customize_colors": ["top","bottom","shoes","skin","hair"],
+  "optional": [],
+  "equipment_position": "standard"
+}

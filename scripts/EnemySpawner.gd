@@ -1,129 +1,186 @@
 extends Node3D
 
-# Signals
-signal enemy_spawned(enemy: Node3D)
-signal enemy_died(enemy: Node3D)
-
-# Spawn settings
 @export var enemy_scene: PackedScene
-@export var spawn_interval: float = 5.0
-@export var initial_spawn_delay: float = 8.0
-@export var max_enemies: int = 10
-@export var spawn_radius: float = 20.0
-@export var min_spawn_distance: float = 10.0
-@export var spawn_height: float = 1.0
+@export var spawn_locations: Array[Node3D] = []
+@export var max_enemies: int = 18
+@export var respawn_delay: float = 2.0  # Delay between respawns
+@export var initial_spawn_delay: float = 1.0  # Delay before first spawn
 
-# Runtime variables
-var current_enemies: Array = []
-var spawn_timer: float = 0.0
-var player: Node3D = null
+# Difficulty settings
+var enemy_health_multiplier: float = 1.0
+var enemy_damage_multiplier: float = 1.0
+var enemy_reaction_multiplier: float = 1.0
 
-func _ready() -> void:
-	# Add to enemy_spawner group for HUD to find
+# Spawn management
+var current_enemies: int = 0
+var respawn_timer: float = 0.0
+var is_active: bool = false
+var waiting_for_respawn: bool = false
+var spawn_cooldown: float = 0.5  # Minimum time between individual spawns
+var last_spawn_time: float = 0.0
+
+func _ready():
 	add_to_group("enemy_spawner")
-	
-	# Find player
-	call_deferred("_find_player")
-	
-	# Start spawn timer with initial delay
-	spawn_timer = initial_spawn_delay
+	set_active(false)
 
-func _find_player() -> void:
-	var players = get_tree().get_nodes_in_group("player")
-	if players.size() > 0:
-		player = players[0]
-
-func _process(delta: float) -> void:
-	# Clean up dead enemies
-	current_enemies = current_enemies.filter(func(enemy): return is_instance_valid(enemy))
+func _process(delta):
+	if not is_active:
+		return
 	
-	# Spawn timer
-	spawn_timer -= delta
-	if spawn_timer <= 0.0:
-		spawn_timer = spawn_interval
-		if current_enemies.size() < max_enemies:
-			spawn_enemy()
+	# Update last spawn time
+	last_spawn_time += delta
+	# Always try to maintain max_enemies
+	if current_enemies < max_enemies:
+		if not waiting_for_respawn:
+			# Start respawn timer
+			waiting_for_respawn = true
+			respawn_timer = 0.0
+		
+		# Handle respawn after delay
+		if waiting_for_respawn:
+			respawn_timer += delta
+			if respawn_timer >= respawn_delay and last_spawn_time >= spawn_cooldown:
+				# Spawn one enemy at a time
+				if can_spawn_enemy():
+					spawn_single_enemy()
+					last_spawn_time = 0.0
+					# If we still need more enemies, reset timer for next spawn
+					if current_enemies < max_enemies:
+						waiting_for_respawn = true
+						respawn_timer = 0.0
+					else:
+						waiting_for_respawn = false
 
-func spawn_enemy() -> void:
+func set_active(active: bool):
+	is_active = active
+	if active:
+		waiting_for_respawn = false
+		respawn_timer = 0.0
+		last_spawn_time = -initial_spawn_delay
+	else:
+		current_enemies = 0
+		respawn_timer = 0.0
+		waiting_for_respawn = false
+		cleanup_zombies()
+
+func set_difficulty_multipliers(health_mult: float, damage_mult: float, reaction_mult: float):
+	enemy_health_multiplier = health_mult
+	enemy_damage_multiplier = damage_mult
+	enemy_reaction_multiplier = reaction_mult
+
+func spawn_single_enemy():
+	if spawn_locations.is_empty():
+		return
+	
+	var valid_locations = get_valid_spawn_locations()
+	
+	if valid_locations.is_empty():
+		return
+	
+	# Randomly select from valid spawn locations
+	var spawn_location = valid_locations.pick_random()
+	spawn_enemy_at_location(spawn_location.global_position)
+
+func get_valid_spawn_locations() -> Array[Node3D]:
+	var player = get_tree().get_first_node_in_group("player")
+	var valid_locations: Array[Node3D] = []
+	
+	for location in spawn_locations:
+		if is_instance_valid(location):
+			# Check distance to player if player exists
+			if player and is_instance_valid(player):
+				var distance_to_player = location.global_position.distance_to(player.global_position)
+				if distance_to_player >= 8.0:  # Only spawn if not too close
+					valid_locations.append(location)
+			else:
+				valid_locations.append(location)
+	
+	return valid_locations
+
+func can_spawn_enemy() -> bool:
+	return current_enemies < max_enemies && !spawn_locations.is_empty()
+
+func spawn_enemy_at_location(position: Vector3):
 	if not enemy_scene:
-		push_error("Enemy scene not set in EnemySpawner!")
+		push_error("Enemy scene not assigned!")
 		return
 	
-	# Calculate spawn position
-	var spawn_position = get_random_spawn_position()
-	if spawn_position == Vector3.ZERO:
-		return
-	
-	# Instance enemy
 	var enemy = enemy_scene.instantiate()
-	enemy.global_position = spawn_position
-	get_tree().current_scene.add_child(enemy)
+	get_parent().add_child(enemy)
+	enemy.global_position = position
 	
-	# Add to tracking array
-	current_enemies.append(enemy)
+	# Apply difficulty settings
+	if enemy.has_method("set_difficulty_multipliers"):
+		enemy.set_difficulty_multipliers(
+			enemy_health_multiplier,
+			enemy_damage_multiplier,
+			enemy_reaction_multiplier
+		)
 	
-	# Connect to enemy's death signal
-	if enemy.has_node("Health"):
-		var health_component = enemy.get_node("Health")
-		health_component.died.connect(_on_enemy_died.bind(enemy))
-	
-	# Emit spawned signal
-	enemy_spawned.emit(enemy)
-	
-	print("Spawned enemy at ", spawn_position)
+	# Connect to track enemy death
+	if enemy.has_signal("enemy_died"):
+		enemy.enemy_died.connect(_on_enemy_died)
+	else:
+		# Fallback: use tree_exiting if enemy_died signal doesn't exist
+		enemy.tree_exiting.connect(_on_enemy_exited.bind(enemy))
+	if enemy.has_method("unlock_nearby_collectibles"):
+		enemy.unlock_nearby_collectibles()
+	current_enemies += 1
 
-func get_random_spawn_position() -> Vector3:
-	if not player:
-		_find_player()
-		if not player:
-			return Vector3.ZERO
+func _on_enemy_died():
+	# Enemy was killed - mark for respawn
+	current_enemies = max(0, current_enemies - 1)
 	
-	# Try multiple times to find a valid spawn position
-	for i in range(10):
-		# Random angle
-		var angle = randf() * TAU
-		
-		# Random distance between min and max
-		var distance = randf_range(min_spawn_distance, spawn_radius)
-		
-		# Calculate position
-		var spawn_pos = player.global_position
-		spawn_pos.x += cos(angle) * distance
-		spawn_pos.z += sin(angle) * distance
-		spawn_pos.y = global_position.y + spawn_height
-		
-		# Ensure minimum distance is actually maintained
-		var actual_distance = spawn_pos.distance_to(player.global_position)
-		if actual_distance < min_spawn_distance:
-			continue
-		
-		# Check if position is valid (you could add raycasting here for terrain)
-		return spawn_pos
-	
-	return Vector3.ZERO
+	# Immediately start respawn process for the next enemy
+	waiting_for_respawn = true
+	respawn_timer = 0.0
 
-func clear_all_enemies() -> void:
-	for enemy in current_enemies:
+func _on_enemy_exited(enemy: Node):
+	# Fallback for when enemy is removed
+	current_enemies = max(0, current_enemies - 1)
+	waiting_for_respawn = true
+	respawn_timer = 0.0
+
+func cleanup_zombies():
+	var enemies = get_tree().get_nodes_in_group("enemy")
+	for enemy in enemies:
 		if is_instance_valid(enemy):
 			enemy.queue_free()
-	current_enemies.clear()
+	
+	current_enemies = 0
 
-func set_spawn_enabled(enabled: bool) -> void:
-	set_process(enabled)
-	if not enabled:
-		spawn_timer = spawn_interval
-	else:
-		# When re-enabling, use initial delay if no enemies exist
-		if current_enemies.is_empty():
-			spawn_timer = initial_spawn_delay
-
-func _on_enemy_died(enemy: Node3D) -> void:
-	# Remove from tracking array
-	current_enemies.erase(enemy)
-	# Emit died signal
-	enemy_died.emit(enemy)
+func reset_spawner():
+	current_enemies = 0
+	respawn_timer = 0.0
+	waiting_for_respawn = false
+	is_active = false
+	cleanup_zombies()
 
 func get_enemy_count() -> int:
-	# Clean up invalid references before counting
-	current_enemies = current_enemies.filter(func(enemy): return is_instance_valid(enemy))
-	return current_enemies.size()
+	return current_enemies
+
+func force_respawn():
+	cleanup_zombies()
+	current_enemies = 0
+	waiting_for_respawn = false
+	respawn_timer = 0.0
+	last_spawn_time = -initial_spawn_delay
+
+func set_max_zombies(new_max: int):
+	max_enemies = new_max
+	# If we increased max enemies, start spawning the new ones
+	if is_active and current_enemies < max_enemies:
+		waiting_for_respawn = true
+		respawn_timer = 0.0
+
+# Manual spawn functions for external control
+func spawn_immediate(count: int = 1):
+	for i in range(count):
+		if can_spawn_enemy():
+			spawn_single_enemy()
+
+func spawn_over_time(total_count: int, interval: float = 1.0):
+	for i in range(total_count):
+		if can_spawn_enemy():
+			await get_tree().create_timer(interval).timeout
+			spawn_single_enemy()

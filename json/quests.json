@@ -1,0 +1,100 @@
+{
+  "quests": [
+	{
+	  "title": "Boost The Crimson Coupe",
+	  "description": "Locate the charcoal and crimson coupe parked beneath the expressway. Break in without triggering alarms and drive it to the safehouse before rival gangs show up.",
+	  "type": "steal_cars",
+	  "amount": 1,
+	  "reward": 650,
+	  "target": "charcoal-crimson-coupe"
+	},
+	{
+	  "title": "Shadow Alley Rendezvous",
+	  "description": "Find and meet with the trusted contact wearing emerald colors in the alley between the neon-lit tenements. Secure crucial intel on the city's faction movements.",
+	  "type": "meet_friends",
+	  "amount": 1,
+	  "reward": 300,
+	  "target": "emerald-ally"
+	},
+	{
+	  "title": "Eliminate Red Thorn Lieutenants",
+	  "description": "Track down and eliminate three hostile Red Thorn enforcers patrolling the industrial zone. Take them out silently to avoid a citywide alert.",
+	  "type": "kill_enemies",
+	  "amount": 3,
+	  "reward": 900,
+	  "target": "red-thorn"
+	},
+	{
+	  "title": "Smash And Grab Muscle Car",
+	  "description": "Break into the yellow and black muscle car idling near the downtown arcade. Evade security drones and deliver it to the chop shop.",
+	  "type": "steal_cars",
+	  "amount": 1,
+	  "reward": 700,
+	  "target": "yellow-black-muscle"
+	},
+	{
+	  "title": "Secure Teal Trust Network",
+	  "description": "Locate and speak with two friendly operatives marked with teal accents near the neon marketplace. Strengthen ties for future resistance operations.",
+	  "type": "meet_friends",
+	  "amount": 2,
+	  "reward": 360,
+	  "target": "teal-trust"
+	},
+	{
+	  "title": "Wreck The Bloody Boss",
+	  "description": "Hunt down and eliminate the notorious Bloody Boss patrolling the rooftops around the Grand Neon. Make sure to confirm the target by his red armor.",
+	  "type": "kill_enemies",
+	  "amount": 1,
+	  "reward": 1200,
+	  "target": "bloody-boss"
+	},
+	{
+	  "title": "Intercept The Onyx Truck",
+	  "description": "Steal the onyx and sand heavy truck making a midnight delivery through the Old Port district. Avoid armored escorts and bring the cargo to your gang.",
+	  "type": "steal_cars",
+	  "amount": 1,
+	  "reward": 850,
+	  "target": "onyx-sand-truck"
+	},
+	{
+	  "title": "Rescue Lime Supporters",
+	  "description": "Locate and help three lime-clad allies trapped in a hostile checkpoint near the metro station. Heal or escort them safely to the resistance shelter.",
+	  "type": "meet_friends",
+	  "amount": 3,
+	  "reward": 420,
+	  "target": "lime-support"
+	},
+	{
+	  "title": "Purge Scarlet Enforcers",
+	  "description": "Eliminate two Scarlet Enforcer heavies operating in the seedy club district. Watch for their signature red gear and coordinated attacks.",
+	  "type": "kill_enemies",
+	  "amount": 2,
+	  "reward": 800,
+	  "target": "scarlet-enforcer"
+	},
+	{
+	  "title": "Steal The Neon Sportscar",
+	  "description": "Find the purple and graphite sportscar parked in a VIP rooftop lot. Outmaneuver rival thieves and police choppers, then deliver the ride for maximum payment.",
+	  "type": "steal_cars",
+	  "amount": 1,
+	  "reward": 950,
+	  "target": "purple-graphite-sportscar"
+	},
+	{
+	  "title": "Pacify Spring Friends",
+	  "description": "Track down four spring-green friendly contacts hiding in the rain-soaked gardens. Pass coded messages to each without drawing enemy attention.",
+	  "type": "meet_friends",
+	  "amount": 4,
+	  "reward": 480,
+	  "target": "spring-friend"
+	},
+	{
+	  "title": "Destroy Murder Red Operatives",
+	  "description": "Eliminate five Murder Red agents terrorizing the crowded neon bazaar. Engage in close-quarters combat and restore safety for local civilians.",
+	  "type": "kill_enemies",
+	  "amount": 5,
+	  "reward": 1400,
+	  "target": "murder-red"
+	}
+  ]
+}

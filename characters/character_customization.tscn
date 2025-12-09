@@ -1,0 +1,159 @@
+[gd_scene load_steps=7 format=3 uid="uid://b5vwxqr8ym7af"]
+
+[ext_resource type="Script" uid="uid://dq6ui821vd1lh" path="res://characters/character_customization.gd" id="1_customize"]
+[ext_resource type="StyleBox" uid="uid://hqcpt7gf03e4" path="res://3d/UI/hover.tres" id="2_htbsk"]
+[ext_resource type="StyleBox" uid="uid://42pq3no47s2v" path="res://3d/UI/normal.tres" id="3_vrfj0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_41ojj"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_41ojj"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="Theme" id="Theme_41ojj"]
+default_font_size = 24
+ScrollContainer/styles/focus = SubResource("StyleBoxFlat_41ojj")
+ScrollContainer/styles/panel = SubResource("StyleBoxEmpty_41ojj")
+
+[node name="CharacterCustomization" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_41ojj")
+script = ExtResource("1_customize")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="LeftPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="MarginContainer/HBoxContainer/LeftPanel"]
+layout_mode = 2
+stretch = true
+
+[node name="CharacterViewport" type="SubViewport" parent="MarginContainer/HBoxContainer/LeftPanel/ViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(870, 680)
+render_target_update_mode = 4
+
+[node name="CharacterContainer" type="Node3D" parent="MarginContainer/HBoxContainer/LeftPanel/ViewportContainer/CharacterViewport"]
+
+[node name="Camera3D" type="Camera3D" parent="MarginContainer/HBoxContainer/LeftPanel/ViewportContainer/CharacterViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 1.8, 3)
+fov = 50.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MarginContainer/HBoxContainer/LeftPanel/ViewportContainer/CharacterViewport"]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 3, 2)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="RightPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+text = "Character Customization"
+horizontal_alignment = 1
+
+[node name="CharacterSelection" type="HBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PrevButton" type="Button" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer/CharacterSelection"]
+custom_minimum_size = Vector2(60, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "<"
+
+[node name="IndexLabel" type="Label" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer/CharacterSelection"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextButton" type="Button" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer/CharacterSelection"]
+custom_minimum_size = Vector2(60, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = ">"
+
+[node name="Separator1" type="HSeparator" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ColorsLabel" type="Label" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+text = "Customize Colors:"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ColorsContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Separator2" type="HSeparator" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="ButtonsPanel" type="HBoxContainer" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CancelButton" type="Button" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer/ButtonsPanel"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_styles/hover = ExtResource("2_htbsk")
+theme_override_styles/normal = ExtResource("3_vrfj0")
+text = "Cancel"
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/HBoxContainer/RightPanel/VBoxContainer/ButtonsPanel"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/hover = ExtResource("2_htbsk")
+theme_override_styles/normal = ExtResource("3_vrfj0")
+text = "Confirm"

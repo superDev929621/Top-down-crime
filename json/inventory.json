@@ -1,0 +1,111 @@
+{
+  "gun": [
+	{"id": 9, "type": "gun", "damage": 100, "price": 500, "auto_fire": false, "description": "Mine \n DMG: 100%"},
+	{"id": 10, "type": "gun", "damage": 60, "price": 300, "auto_fire": false, "description": "Grenade \n DMG: 60%"},
+	{"id": 4, "type": "gun", "damage": 38, "price": 200, "auto_fire": false, "description": "SV-98 \n DMG: 38 \n Magazine Capacity: 10\n Reload Time: 3.5 \n Shoot Speed:0.83\n Bullet speed: 186"},
+	{"id": 0, "type": "gun", "damage": 16, "price": 170, "auto_fire": true, "description": "AK-47 \n DMG: 16 \n Magazine Capacity: 30\n Reload Time: 3 \n Shoot Speed:1\n Bullet speed: 118"},
+	{"id": 3, "type": "gun", "damage": 15, "price": 150, "auto_fire": true, "description": "DT MDR-556 \n DMG: 15 \n Magazine Capacity: 30\n Reload Time: 2 \n Shoot Speed:1.3\n Bullet speed: 110"},
+	{"id": 2, "type": "gun", "damage": 14, "price": 100, "auto_fire": true, "description": "STG 77 \n DMG: 14 \n Magazine Capacity: 20\n Reload Time: 4 \n Shoot Speed:1.25\n Bullet speed: 107"},
+	{"id": 7, "type": "gun", "damage": 12.5, "price": 90, "auto_fire": true, "description": "MMG \n DMG: 12.5 \n Magazine Capacity: 30\n Reload Time: 2.7 \n Shoot Speed:1.4\n Bullet speed: 102"},
+	{"id": 6, "type": "gun", "damage": 11, "price": 80, "auto_fire": false, "description": "TT-33 \n DMG: 11 \n Magazine Capacity: 8\n Reload Time: 1.8 \n Shoot Speed:0.6\n Bullet speed: 79"},
+	{"id": 1, "type": "gun", "damage": 11, "price": 75, "auto_fire": true, "description": "ToyGun \n DMG: 11 \n Magazine Capacity: 18\n Reload Time: 1.2 \n Shoot Speed:0.5\n Bullet speed: 75"},
+	{"id": 8, "type": "gun", "damage": 10, "price": 50, "auto_fire": true, "description": "PPSh \n DMG: 10 \n Magazine Capacity: 32\n Reload Time: 3.3 \n Shoot Speed:1.42\n Bullet speed: 75"}
+  ],
+  "bullet": [
+	{"type": "bullet", "id": 5, "price": 75, "description": "7.62mm(SV-98)", "size": "7.62mm", "Capacity": 10, "Amount": 1, "refer_id": 4},
+	{"type": "bullet", "id": 9, "price": 40, "description": "5.45mm(AK-47)", "size": "5.45mm", "Capacity": 30, "Amount": 1, "refer_id": 0},
+	{"type": "bullet", "id": 4, "price": 35, "description": "12.25mm(DT MDR-556)", "size": "12.25mm", "Capacity": 30, "Amount": 1, "refer_id": 3},
+	{"type": "bullet", "id": 8, "price": 30, "description": "5.44mm(STG 77)", "size": "5.44mm", "Capacity": 20, "Amount": 1, "refer_id": 2},
+	{"type": "bullet", "id": 3, "price": 25, "description": "6.4mm(MMG)", "size": "6.4mm", "Capacity": 30, "Amount": 1, "refer_id": 7},
+	{"type": "bullet", "id": 0, "price": 15, "description": "9mm(TT-33)", "size": "9mm", "Capacity": 8, "Amount": 1, "refer_id": 6},
+	{"type": "bullet", "id": 1, "price": 15, "description": "10mm(ToyGun)", "size": "10mm", "Capacity": 18, "Amount": 1, "refer_id": 1},
+	{"type": "bullet", "id": 2, "price": 10, "description": "11mm(PPSh)", "size": "11mm", "Capacity": 32, "Amount": 1, "refer_id": 8}
+  ],
+  "cloth": [
+	{"id": 5, "price": 250, "type": "cloth", "defense_power": 50, "description": "Bulletproof vests protect player by weakening enemy attacks by 50%."},
+	{"id": 0, "price": 200, "type": "cloth", "defense_power": 60, "description": "Bulletproof vests protect player by weakening enemy attacks by 40%."},
+	{"id": 0, "price": 200, "type": "cap", "defense_power": 40, "description": "Bulletproof hat vests protect player by weakening enemy attacks by 40%."},
+	{"id": 6, "price": 175, "type": "cloth", "defense_power": 35, "description": "Bulletproof vests protect player by weakening enemy attacks by 35%."},
+	{"id": 4, "price": 150, "type": "cloth", "defense_power": 30, "description": "Bulletproof vests protect player by weakening enemy attacks by 30%."},
+	{"id": 7, "price": 150, "type": "cloth", "defense_power": 30, "description": "Bulletproof vests protect player by weakening enemy attacks by 30%."},
+	{"id": 2, "price": 150, "type": "cloth", "defense_power": 30, "description": "Bulletproof vests protect player by weakening enemy attacks by 30%."},
+	{"id": 1, "price": 100, "type": "cloth", "defense_power": 20, "description": "Bulletproof vests protect player by weakening enemy attacks by 20%."},
+	{"id": 3, "price": 50, "type": "cloth", "defense_power": 10, "description": "Bulletproof vests protect player by weakening enemy attacks by 10%."}
+  ],
+  "food": [
+	{"id": 16, "price": 70, "type": "Food", "energy": 10, "water": 80, "description": "Mineral water will boost your players energy and water.", "title": "Mineral water"},
+	{"id": 15, "price": 40, "type": "Food", "energy": 0, "water": 50, "description": "Pure water will boost your players energy.", "title": "Water"},
+	{"id": 4, "price": 35, "type": "Food", "energy": 20, "water": 30, "description": "Complexed Milk will boost your players energy and water.", "title": "Complex Milk"},
+	{"id": 13, "price": 35, "type": "Food", "energy": 50, "water": -20, "description": "Alchol will boost your players energy. However,be mindful of your water consumption.", "title": "Alchol"},
+	{"id": 3, "price": 30, "type": "Food", "energy": 40, "water": -15, "description": "Honey will boost your players energy.However, be mindful of your water consumption.", "title": "Honey"},
+	{"id": 5, "price": 30, "type": "Food", "energy": 30, "water": -5, "description": "Chocolate will boost your players energy. However, be mindful of your water consumption.", "title": "Chocolate"},
+	{"id": 0, "price": 25, "type": "Food", "energy": 40, "water": -10, "description": "General food will boost your players energy.However, be mindful of your water consumption.", "title": "General Food"},
+	{"id": 1, "price": 20, "type": "Food", "energy": 20, "water": 15, "description": "Milk will boost your players water and energy.", "title": "Milk"},
+	{"id": 12, "price": 20, "type": "Food", "energy": 40, "water": -10, "description": "Beer will boost your players energy. However,be mindful of your water consumption.", "title": "Beer"},
+	{"id": 14, "price": 20, "type": "Food", "energy": 10, "water": 25, "description": "Juice will boost your players energy and water.", "title": "Juice"},
+	{"id": 2, "price": 15, "type": "Food", "energy": 20, "water": 10, "description": "Canned meat will boost your players energy and water.However.", "title": "Canned meat"},
+	{"id": 7, "price": 15, "type": "Food", "energy": 20, "water": 20, "description": "Apple will boost your players energy and water.", "title": "Apple"},
+	{"id": 10, "price": 15, "type": "Food", "energy": 15, "water": 15, "description": "Pumpkin will boost your players energy and water.", "title": "Pumpkin"},
+	{"id": 11, "price": 17, "type": "Food", "energy": 10, "water": 15, "description": "Potato will boost your players energy and water.", "title": "Potato"},
+	{"id": 8, "price": 10, "type": "Food", "energy": 10, "water": 10, "description": "Carrot will boost your players energy and water.", "title": "Carrot"},
+	{"id": 9, "price": 10, "type": "Food", "energy": 10, "water": 10, "description": "Cherry will boost your players energy and water.", "title": "Cherry"},
+	{"id": 6, "price": 5, "type": "Food", "energy": 5, "water": 0, "description": "Acorn will boost your players energy.", "title": "Acorn"}
+  ],
+  "medical": [
+	{"id": 3, "price": 100, "type": "medicine", "recovery": 40, "description": "Special treatment restores 20% of health."},
+	{"id": 2, "price": 70, "type": "medicine", "recovery": 20, "description": "The health bag restores 20% of your health."},
+	{"id": 1, "price": 30, "type": "medicine", "recovery": 15, "description": "First aid kits restore 15% of your health."},
+	{"id": 4, "price": 20, "type": "medicine", "recovery": 10, "description": "Taking the right medication can help your body recover fundamentally."},
+	{"id": 0, "price": 10, "type": "medicine", "recovery": 5, "description": "Bandage stops bleeding and restores 5% health."}
+  ],
+  "toolbox": [
+	{"id": 21, "type": "tool", "price": 80, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 20, "type": "tool", "price": 60, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 13, "type": "tool", "price": 35, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 0, "type": "tool", "price": 20, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 10, "type": "tool", "price": 20, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 19, "type": "tool", "price": 20, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 26, "type": "tool", "price": 20, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 1, "type": "tool", "price": 15, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 9, "type": "tool", "price": 15, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 12, "type": "tool", "price": 15, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 6, "type": "tool", "price": 12, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 8, "type": "tool", "price": 12, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 5, "type": "tool", "price": 10, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 7, "type": "tool", "price": 10, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 22, "type": "tool", "price": 10, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 24, "type": "tool", "price": 10, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 11, "type": "tool", "price": 8, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 17, "type": "tool", "price": 8, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 4, "type": "tool", "price": 7, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 23, "type": "tool", "price": 5, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 14, "type": "tool", "price": 4, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 25, "type": "tool", "price": 4, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 3, "type": "tool", "price": 3, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 18, "type": "tool", "price": 3, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 2, "type": "tool", "price": 2, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 16, "type": "tool", "price": 2, "description": "You can make money by selling this equipment to equipment stores."},
+	{"id": 15, "type": "tool", "price": 1, "description": "You can make money by selling this equipment to equipment stores."}
+  ],
+  "bag": [
+	{"id": 2, "type": "bag", "size": 32, "price": 150, "description": "Use bags to expand your storage space."},
+	{"id": 1, "type": "bag", "size": 16, "price": 100, "description": "Use bags to expand your storage space."},
+	{"id": 0, "type": "bag", "size": 8, "price": 50, "description": "Use bags to expand your storage space."}
+  ],
+  "key": [
+	{"id": 0, "type": "key", "key_type": "ammo", "price": 40, "description": "This key unlock the ammo box"},
+	{"id": 1, "type": "key", "key_type": "food", "price": 40, "description": "This key unlock the food box"},
+	{"id": 2, "type": "key", "key_type": "cloth", "price": 40, "description": "This key unlock the cloth box"},
+	{"id": 3, "type": "key", "key_type": "medical", "price": 40, "description": "This key unlock the medical box"},
+	{"id": 4, "type": "key", "key_type": "delivery", "price": 40, "description": "This key unlock the delivery box"},
+	{"id": 5, "type": "key", "key_type": "toolbox", "price": 40, "description": "This key unlock the toolbox"}
+  ],
+  "money": [
+	{"id": 0, "type": "money", "price": 1000, "description": "You can buy anything at the equipment store with this money."},
+	{"id": 5, "type": "money", "price": 250, "description": "You can buy anything at the equipment store with this money."},
+	{"id": 4, "type": "money", "price": 200, "description": "You can buy anything at the equipment store with this money."},
+	{"id": 3, "type": "money", "price": 150, "description": "You can buy anything at the equipment store with this money."},
+	{"id": 2, "type": "money", "price": 100, "description": "You can buy anything at the equipment store with this money."},
+	{"id": 1, "type": "money", "price": 50, "description": "You can buy anything at the equipment store with this money."}
+  ]
+}

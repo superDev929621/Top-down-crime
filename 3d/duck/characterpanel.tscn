@@ -1,0 +1,438 @@
+[gd_scene load_steps=9 format=3 uid="uid://kkkuhlylc0k0"]
+
+[ext_resource type="Script" uid="uid://dnxh15lt2ne54" path="res://3d/duck/characterpanel.gd" id="1_2570c"]
+[ext_resource type="StyleBox" uid="uid://sns8tbmbp35n" path="res://3d/UI/focus.tres" id="2_eba3i"]
+[ext_resource type="StyleBox" uid="uid://42pq3no47s2v" path="res://3d/UI/normal.tres" id="4_4egeh"]
+[ext_resource type="Texture2D" uid="uid://b1kph5t4kqyc1" path="res://icons/close.png" id="4_okxna"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gbxug"]
+bg_color = Color(1, 0.133498, 0.806212, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eba3i"]
+bg_color = Color(0.243906, 0.566663, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_okxna"]
+bg_color = Color(0.243137, 0.564706, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4egeh"]
+bg_color = Color(0.243137, 0.564706, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Characterpanel" type="CanvasLayer"]
+script = ExtResource("1_2570c")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 518.0
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+z_index = 3
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+
+[node name="EyeButton" type="Button" parent="HBoxContainer/VBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = ExtResource("2_eba3i")
+theme_override_styles/normal = ExtResource("4_4egeh")
+text = "Eye"
+
+[node name="CrestButton" type="Button" parent="HBoxContainer/VBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = ExtResource("2_eba3i")
+theme_override_styles/normal = ExtResource("4_4egeh")
+text = "Crest"
+
+[node name="BeakButton" type="Button" parent="HBoxContainer/VBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = ExtResource("2_eba3i")
+theme_override_styles/normal = ExtResource("4_4egeh")
+text = "Beak"
+
+[node name="WingButton" type="Button" parent="HBoxContainer/VBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = ExtResource("2_eba3i")
+theme_override_styles/normal = ExtResource("4_4egeh")
+text = "Wing"
+
+[node name="TailButton" type="Button" parent="HBoxContainer/VBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = ExtResource("2_eba3i")
+theme_override_styles/normal = ExtResource("4_4egeh")
+text = "Tail"
+
+[node name="ClawButton" type="Button" parent="HBoxContainer/VBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = ExtResource("2_eba3i")
+theme_override_styles/normal = ExtResource("4_4egeh")
+text = "Claw"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/VBoxContainer"]
+layout_mode = 2
+
+[node name="Labels" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 1
+
+[node name="Eye" type="Label" parent="HBoxContainer/VBoxContainer2/Labels"]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.710503, 0, 0.14515, 1)
+theme_override_font_sizes/font_size = 30
+text = "Eye"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Eyebrow" type="Label" parent="HBoxContainer/VBoxContainer2/Labels"]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.710503, 0, 0.14515, 1)
+theme_override_font_sizes/font_size = 30
+text = "Eyebrow"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Crest" type="Label" parent="HBoxContainer/VBoxContainer2/Labels"]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.710503, 0, 0.14515, 1)
+theme_override_font_sizes/font_size = 30
+text = "Crest"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Beak" type="Label" parent="HBoxContainer/VBoxContainer2/Labels"]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.710503, 0, 0.14515, 1)
+theme_override_font_sizes/font_size = 30
+text = "Beak"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Wing" type="Label" parent="HBoxContainer/VBoxContainer2/Labels"]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.710503, 0, 0.14515, 1)
+theme_override_font_sizes/font_size = 30
+text = "Wing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tail" type="Label" parent="HBoxContainer/VBoxContainer2/Labels"]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.710503, 0, 0.14515, 1)
+theme_override_font_sizes/font_size = 30
+text = "Tail"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Claw" type="Label" parent="HBoxContainer/VBoxContainer2/Labels"]
+visible = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.710503, 0, 0.14515, 1)
+theme_override_font_sizes/font_size = 30
+text = "Claw"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Type" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+visible = false
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2/Type"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Type"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Type" type="SpinBox" parent="HBoxContainer/VBoxContainer2/Type"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 10.0
+rounded = true
+alignment = 1
+
+[node name="Color" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+visible = false
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2/Color"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Color"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Color" type="ColorPickerButton" parent="HBoxContainer/VBoxContainer2/Color"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_gbxug")
+text = "  "
+flat = true
+
+[node name="Spacing" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+visible = false
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer2/Spacing"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Spacing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacing" type="HSlider" parent="HBoxContainer/VBoxContainer2/Spacing"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_eba3i")
+min_value = -45.0
+max_value = 45.0
+
+[node name="Height" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+visible = false
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label4" type="Label" parent="HBoxContainer/VBoxContainer2/Height"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Height"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Height" type="HSlider" parent="HBoxContainer/VBoxContainer2/Height"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_okxna")
+min_value = -0.15
+max_value = 0.15
+step = 0.01
+value = -0.15
+
+[node name="Size" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+visible = false
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label5" type="Label" parent="HBoxContainer/VBoxContainer2/Size"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Size"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Size" type="HSlider" parent="HBoxContainer/VBoxContainer2/Size"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_4egeh")
+min_value = 0.95
+max_value = 1.05
+step = 0.01
+value = 0.95
+
+[node name="Rotation" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+visible = false
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label5" type="Label" parent="HBoxContainer/VBoxContainer2/Rotation"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Rotation"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rotation" type="HSlider" parent="HBoxContainer/VBoxContainer2/Rotation"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_4egeh")
+min_value = -90.0
+max_value = 90.0
+
+[node name="BodyColor" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+visible = false
+z_index = 10
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer2/BodyColor"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Feather"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Color" type="ColorPickerButton" parent="HBoxContainer/VBoxContainer2/BodyColor"]
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "  "
+flat = true
+
+[node name="ClosedButton" type="Button" parent="."]
+custom_minimum_size = Vector2(80, 80)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_bottom = 80.0
+grow_horizontal = 0
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="ClosedButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_okxna")
+expand_mode = 2
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/EyeButton" to="." method="_on_eye_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/CrestButton" to="." method="_on_crest_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/BeakButton" to="." method="_on_beak_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/WingButton" to="." method="_on_wing_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/TailButton" to="." method="_on_tail_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/ClawButton" to="." method="_on_claw_button_pressed"]
+[connection signal="value_changed" from="HBoxContainer/VBoxContainer2/Type/Type" to="." method="_on_type_value_changed"]
+[connection signal="color_changed" from="HBoxContainer/VBoxContainer2/Color/Color" to="." method="_on_color_color_changed"]
+[connection signal="value_changed" from="HBoxContainer/VBoxContainer2/Spacing/Spacing" to="." method="_on_spacing_value_changed"]
+[connection signal="value_changed" from="HBoxContainer/VBoxContainer2/Height/Height" to="." method="_on_height_value_changed"]
+[connection signal="value_changed" from="HBoxContainer/VBoxContainer2/Size/Size" to="." method="_on_size_value_changed"]
+[connection signal="value_changed" from="HBoxContainer/VBoxContainer2/Rotation/Rotation" to="." method="_on_rotation_value_changed"]
+[connection signal="color_changed" from="HBoxContainer/VBoxContainer2/BodyColor/Color" to="." method="_on_feather_color_changed"]
+[connection signal="pressed" from="ClosedButton" to="." method="_on_closed_button_pressed"]

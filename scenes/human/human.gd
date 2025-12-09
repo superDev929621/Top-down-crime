@@ -17,6 +17,14 @@ var move_direction: = Vector3.ZERO: set = set_move_direction
 var is_moving: = false: set = set_is_moving
 var rotation_speed: float = 10.0  # Speed for character rotation
 
+# Footstep sound timing
+var footstep_timer: float = 0.0
+var last_footstep: int = 0  # 0 = none, 1 = first step, 2 = second step
+const FOOTSTEP_TIMING_1: float = 0.17  # First footstep at 170ms
+const FOOTSTEP_TIMING_2: float = 0.45  # Second footstep at 450ms
+const FOOTSTEP_CYCLE_TIME: float = 0.6  # Total cycle time for run animation
+const FOOTSTEP_VOLUME_DB: float = -1.0  # Reduced volume for footsteps
+
 @onready var root_node: Node3D = $root  # Get reference to the root node for rotation
 @onready var body_001: MeshInstance3D = $root/Skeleton3D/body_001
 
@@ -59,6 +67,27 @@ func set_is_moving(value: bool) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# Handle footstep sounds when in run state
+	if is_in_run_state and is_moving:
+		footstep_timer += delta
+		
+		# Check if we should play the first footstep
+		if footstep_timer >= FOOTSTEP_TIMING_1 and last_footstep == 0:
+			_play_footstep()
+			last_footstep = 1
+		# Check if we should play the second footstep
+		elif footstep_timer >= FOOTSTEP_TIMING_2 and last_footstep == 1:
+			_play_footstep()
+			last_footstep = 2
+		# Reset the cycle
+		elif footstep_timer >= FOOTSTEP_CYCLE_TIME:
+			footstep_timer = 0.0
+			last_footstep = 0
+	else:
+		# Reset footstep tracking when not moving
+		footstep_timer = 0.0
+		last_footstep = 0
+	
 	# Face movement direction when moving on land
 	if is_moving and move_direction.length() > 0.1:
 		# Convert world-space movement direction to local space
@@ -167,3 +196,14 @@ func get_surface_color(surface_index: int) -> Color:
 		return (mat as ShaderMaterial).get_shader_parameter("albedo_color")
 	
 	return Color.TRANSPARENT
+
+
+func _play_footstep() -> void:
+	# Play footstep sound using SoundManager
+	# Get the parent's global position (player or NPC)
+	var parent = get_parent()
+	if parent:
+		var foot_position = parent.global_position
+		# Play with slight pitch variation for variety
+		var pitch = randf_range(0.9, 1.1)
+		SoundManager.play_sound(SoundManager.SoundType.FOOTSTEP, foot_position, pitch, FOOTSTEP_VOLUME_DB, false, null)

@@ -1,0 +1,110 @@
+[gd_scene load_steps=16 format=3 uid="uid://bmjhqx1yyvfmd"]
+
+[ext_resource type="PackedScene" uid="uid://d4kwyl2k87yix" path="res://environment/duck/PlayerDuck.tscn" id="5_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://ikuqks43dya5" path="res://environment/duck/crosshair.tscn" id="6_c01mt"]
+[ext_resource type="PackedScene" uid="uid://b1ti2lookyq58" path="res://environment/terrain/Base.tscn" id="6_jlsqs"]
+[ext_resource type="PackedScene" uid="uid://kkkuhlylc0k0" path="res://environment/duck/characterpanel.tscn" id="7_jlsqs"]
+[ext_resource type="Script" uid="uid://beaqwak48l10p" path="res://scripts/camera.gd" id="7_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://c7qg8vvy7se6h" path="res://environment/UI/StartDialog.tscn" id="8_jlsqs"]
+[ext_resource type="Script" uid="uid://bqwxw755doujp" path="res://scripts/Main.gd" id="11_main"]
+[ext_resource type="Texture2D" uid="uid://dwajlyfqoomi6" path="res://textures/skybox.png" id="14_skybox"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(90, 1, 90)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(90, 1, 90)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
+panorama = ExtResource("14_skybox")
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("PanoramaSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+glow_enabled = true
+glow_intensity = 0.5
+glow_strength = 0.8
+glow_bloom = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_c01mt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nxtc6"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("11_main")
+character_panel_scene = ExtResource("7_jlsqs")
+
+[node name="StartDialog" parent="." instance=ExtResource("8_jlsqs")]
+
+[node name="CenterContainer" parent="StartDialog" index="0"]
+z_index = 7
+
+[node name="Panel" parent="StartDialog/CenterContainer" index="0"]
+z_index = 6
+
+[node name="VBoxContainer" parent="StartDialog/CenterContainer/Panel" index="0"]
+z_index = 5
+
+[node name="UI" type="Node3D" parent="."]
+
+[node name="Crosshair" parent="UI" instance=ExtResource("6_c01mt")]
+visible = false
+
+[node name="Characterpanel" parent="UI" instance=ExtResource("7_jlsqs")]
+layer = 99
+visible = false
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Ground"]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("BoxMesh_1")
+skeleton = NodePath("../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Ground"]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+transform = Transform3D(-0.866024, -0.433016, 0.250001, 0, 0.499998, 0.866026, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+light_color = Color(0.458405, 0.458405, 0.458405, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.5, -14.807)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/StaticBody3D"]
+mesh = SubResource("BoxMesh_c01mt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/StaticBody3D"]
+shape = SubResource("BoxShape3D_nxtc6")
+
+[node name="Terrain" type="Node3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 57.7336)
+
+[node name="Terrain0" parent="Environment/Terrain" instance=ExtResource("6_jlsqs")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 5.51112, 0, -146.54)
+
+[node name="Player" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="Player" node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.825518, 0.564376, 0, -0.564376, 0.825518, 1, 7, -1)
+script = ExtResource("7_nxtc6")
+target = NodePath("../PlayerDuck")
+distance = 5.0
+height = 15.0
+
+[node name="PlayerDuck" parent="Player" instance=ExtResource("5_vcsgt")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[editable path="StartDialog"]

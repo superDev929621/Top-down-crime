@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3 uid="uid://blw33a18lh0fe"]
+
+[ext_resource type="Script" uid="uid://bhinllq26sm01" path="res://3d/duck/muzzle_flash.gd" id="1_bwsmt"]
+[ext_resource type="Texture2D" uid="uid://b3dsgv0o4tefq" path="res://addons/kenney_particle_pack/scorch_01.png" id="2_nh21a"]
+
+[sub_resource type="Gradient" id="Gradient_bwsmt"]
+colors = PackedColorArray(1, 0.886275, 0.345098, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nh21a"]
+gradient = SubResource("Gradient_bwsmt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pla4k"]
+emission_shape_scale = Vector3(0, 1, 0)
+angle_min = -180.0
+angle_max = -180.0
+inherit_velocity_ratio = 0.943
+direction = Vector3(0, 0, 0)
+spread = 180.0
+flatness = 0.157
+initial_velocity_min = 3.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.1
+scale_max = 0.3
+color_ramp = SubResource("GradientTexture1D_nh21a")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pla4k"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.74462, 0.533755, 1)
+albedo_texture = ExtResource("2_nh21a")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nh21a"]
+material = SubResource("StandardMaterial3D_pla4k")
+size = Vector2(0.8, 0.8)
+orientation = 2
+
+[node name="MuzzleFlash" type="Node3D"]
+script = ExtResource("1_bwsmt")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+transform = Transform3D(0.999998, 0, 0.00193733, 0, 1, 0, -0.00193733, 0, 0.999998, 0, 0, 0)
+amount = 10
+lifetime = 0.1
+speed_scale = 1.5
+explosiveness = 1.0
+visibility_aabb = AABB(0, 0, 0, 1, 0.52, 1)
+process_material = SubResource("ParticleProcessMaterial_pla4k")
+draw_pass_1 = SubResource("PlaneMesh_nh21a")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+visible = false
+light_color = Color(1, 1, 0.705882, 1)
+light_energy = 4.869
+omni_range = 0.17431

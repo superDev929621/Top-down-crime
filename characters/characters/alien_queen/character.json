@@ -1,0 +1,24 @@
+{
+  "name": "alien_queen",
+  "type": "CHARACTER_MODEL",
+  "description": "alien queen; complex alien headdress; glowing green eyes; ornate dress; gloves; ornate shoes",
+  "tags": [
+	"alien",
+	"female",
+	"elegant",
+	"adult",
+	"stylized",
+	"queen",
+	"royalty",
+	"ruler",
+	"sci fi",
+	"regal",
+	"ornate",
+	"otherworldly",
+	"headdress",
+	"glowing eyes"
+  ],
+  "customize_colors": [],
+  "optional": [],
+  "equipment_position": "standard"
+}

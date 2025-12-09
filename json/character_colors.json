@@ -1,0 +1,63 @@
+{
+  "player_colors": [
+	{"1": "#0F0F21", "2": "#1689CA", "3": "#23FFD7", "target_name": "neon-blue-shadow"},
+	{"1": "#161824", "2": "#8CE2F2", "3": "#59E85C", "target_name": "cyber-teal"},
+	{"1": "#232536", "2": "#F2B550", "3": "#FFF2D7", "target_name": "gold-onyx"},
+	{"1": "#171716", "2": "#E02070", "3": "#FFE4F1", "target_name": "magenta-mist"},
+	{"1": "#1F1F24", "2": "#F59131", "3": "#FFE29F", "target_name": "amber-night"},
+	{"1": "#181E2A", "2": "#51FFD6", "3": "#0AF2C9", "target_name": "electric-aqua"},
+	{"1": "#202124", "2": "#6298FF", "3": "#C6E8FF", "target_name": "skyline-azure"},
+	{"1": "#262830", "2": "#A0FFF1", "3": "#FFBFDE", "target_name": "cotton-candy"},
+	{"1": "#1C1B2E", "2": "#DAF700", "3": "#F9F780", "target_name": "citron-shadow"},
+	{"1": "#12141B", "2": "#6B60FF", "3": "#DECBFF", "target_name": "violet-blade"},
+	{"1": "#2A2E36", "2": "#5AE0F7", "3": "#C3CEE0", "target_name": "ice-walker"},
+	{"1": "#232019", "2": "#FCAB31", "3": "#FFF7E6", "target_name": "urban-sun"},
+	{"1": "#10141B", "2": "#3BDA87", "3": "#AFFFDE", "target_name": "street-mint"},
+	{"1": "#232835", "2": "#E5E6FF", "3": "#B9CDD2", "target_name": "cold-steel"},
+	{"1": "#140F17", "2": "#1FF8B4", "3": "#CBFBEF", "target_name": "jade-hacker"},
+	{"1": "#192027", "2": "#FFD319", "3": "#FFB61C", "target_name": "sunflare"},
+	{"1": "#23252E", "2": "#51D0FA", "3": "#1DF8F9", "target_name": "pulse-teal"},
+	{"1": "#202741", "2": "#A0FBFF", "3": "#D2D6E7", "target_name": "misty-blue"},
+	{"1": "#181C23", "2": "#F39CEE", "3": "#6200EA", "target_name": "neon-violet"},
+	{"1": "#241F30", "2": "#78F0AA", "3": "#F9FFD9", "target_name": "garden-night"}
+  ],
+  "friend_colors": [
+	{"1": "#145C3A", "2": "#1EDC74", "3": "#BBFFE9", "target_name": "emerald-ally"},
+	{"1": "#133952", "2": "#25D9F5", "3": "#CDEEFF", "target_name": "teal-trust"},
+	{"1": "#436317", "2": "#ACF858", "3": "#F3FFEA", "target_name": "lime-support"},
+	{"1": "#2A5060", "2": "#67FCF2", "3": "#E3FFF1", "target_name": "pale-aqua"},
+	{"1": "#3C3855", "2": "#94FF65", "3": "#D8FFC0", "target_name": "spring-friend"}
+  ],
+  "enemy_colors": [
+	{"1": "#320303", "2": "#D72B2C", "3": "#FFA394", "target_name": "red-thorn"},
+	{"1": "#3E090B", "2": "#FF2457", "3": "#FFD5DC", "target_name": "crimson-hunter"},
+	{"1": "#41040F", "2": "#FF3131", "3": "#FFE7CB", "target_name": "bloody-boss"},
+	{"1": "#591212", "2": "#FF623D", "3": "#FFD6C8", "target_name": "scarlet-enforcer"},
+	{"1": "#4B190F", "2": "#D0763A", "3": "#FFE1BC", "target_name": "rust-merc"},
+	{"1": "#331315", "2": "#B53541", "3": "#FFFFF6", "target_name": "dark-maroon"},
+	{"1": "#801A23", "2": "#D62654", "3": "#FFDBDB", "target_name": "bloodshade"},
+	{"1": "#220101", "2": "#F91B2A", "3": "#F9C0BA", "target_name": "murder-red"}
+  ],
+  "civilian_colors": [
+	{"1": "#3B3B3B", "2": "#E1E1E1", "3": "#F9F9F9", "label": "gray-suit"},
+	{"1": "#274542", "2": "#6EC6CA", "3": "#EFFAFB", "label": "teal-dress"},
+	{"1": "#21283B", "2": "#578DFF", "3": "#B5D7FF", "label": "blue-jacket"},
+	{"1": "#343045", "2": "#EAA2FF", "3": "#EDE4FF", "label": "lavender-coat"},
+	{"1": "#3A251A", "2": "#FDCE90", "3": "#FFF3DE", "label": "tan-overcoat"},
+	{"1": "#142F1A", "2": "#32CD32", "3": "#DAFFD3", "label": "green-clothes"},
+	{"1": "#412F20", "2": "#E8A871", "3": "#FFEDDA", "label": "coffee-worker"},
+	{"1": "#872B1D", "2": "#F3AF76", "3": "#FFECD6", "label": "apricot-blazer"},
+	{"1": "#2B2D38", "2": "#A9A9A9", "3": "#F2F5FA", "label": "urban-gray"},
+	{"1": "#5F314A", "2": "#E2A9FE", "3": "#F6E9FF", "label": "violet-coat"},
+	{"1": "#1E1F11", "2": "#DADA19", "3": "#FCFFC6", "label": "yellow-tee"},
+	{"1": "#292535", "2": "#EEE1FF", "3": "#7C63B9", "label": "purple-cardigan"},
+	{"1": "#571F18", "2": "#FFA89F", "3": "#FDE8E3", "label": "peach-ensemble"},
+	{"1": "#1E232C", "2": "#47ADAD", "3": "#D0E9E9", "label": "blue-casual"},
+	{"1": "#333F35", "2": "#97EBB8", "3": "#EFFEF4", "label": "mint-dress"},
+	{"1": "#B88339", "2": "#F5DEB3", "3": "#FFF6DF", "label": "wheat-coat"},
+	{"1": "#171627", "2": "#E652A0", "3": "#FFE4F4", "label": "pink-urban"},
+	{"1": "#362A2D", "2": "#BDBEDE", "3": "#EDEEFF", "label": "soft-blue"},
+	{"1": "#162331", "2": "#31BBCE", "3": "#D0F1FF", "label": "cyan-shirt"},
+	{"1": "#31342D", "2": "#89E787", "3": "#DFFFD8", "label": "sage-pants"}
+  ]
+}

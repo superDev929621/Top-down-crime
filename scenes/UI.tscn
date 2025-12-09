@@ -1,7 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://dhgmk7xqrmyto"]
+[gd_scene load_steps=6 format=3 uid="uid://dhgmk7xqrmyto"]
 
-[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1_1hud"]
-[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="2_2pause"]
+[ext_resource type="Script" uid="uid://dy7lreku1pmd2" path="res://scripts/ui/HUD.gd" id="1_1hud"]
+[ext_resource type="Script" uid="uid://sg7ad4h4y8jl" path="res://scripts/ui/PauseMenu.gd" id="2_2pause"]
+[ext_resource type="PackedScene" uid="uid://by2inh0rfxs7a" path="res://scenes/quests.tscn" id="3_quest"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="4_ua6yw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
 bg_color = Color(0.15, 0.15, 0.15, 0.8)
@@ -15,6 +17,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_1hud")
 
@@ -32,13 +36,27 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "100 / 100"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="FundsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 55.0
+offset_right = 200.0
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(0.5, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "Funds: $0"
+
+[node name="QuestSystem" parent="." instance=ExtResource("3_quest")]
+layout_mode = 1
+
 [node name="AmmoLabel" type="Label" parent="."]
 layout_mode = 0
-anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -52,7 +70,6 @@ horizontal_alignment = 2
 
 [node name="ScoreLabel" type="Label" parent="."]
 layout_mode = 0
-anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -150.0
@@ -64,7 +81,6 @@ horizontal_alignment = 2
 
 [node name="EnemyCountLabel" type="Label" parent="."]
 layout_mode = 0
-anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -150.0
@@ -99,6 +115,7 @@ offset_left = -100.0
 offset_top = 30.0
 offset_right = 100.0
 offset_bottom = 80.0
+grow_horizontal = 2
 theme_override_font_sizes/font_size = 32
 text = "PAUSED"
 horizontal_alignment = 1
@@ -114,6 +131,8 @@ offset_left = -100.0
 offset_top = -50.0
 offset_right = 100.0
 offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 20
 
 [node name="ResumeButton" type="Button" parent="PauseMenu/PausePanel/VBoxContainer"]
@@ -153,6 +172,7 @@ offset_left = -100.0
 offset_top = 30.0
 offset_right = 100.0
 offset_bottom = 80.0
+grow_horizontal = 2
 theme_override_font_sizes/font_size = 32
 text = "SETTINGS"
 horizontal_alignment = 1
@@ -168,84 +188,203 @@ offset_left = -200.0
 offset_top = -150.0
 offset_right = 200.0
 offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 20
 
 [node name="MasterVolume" type="HBoxContainer" parent="PauseMenu/SettingsPanel/VBoxContainer"]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MasterVolume"]
-layout_mode = 2
 custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
 text = "Master Volume"
 
 [node name="Slider" type="HSlider" parent="PauseMenu/SettingsPanel/VBoxContainer/MasterVolume"]
 layout_mode = 2
 size_flags_horizontal = 3
-max_value = 100.0
 value = 80.0
 
 [node name="ValueLabel" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MasterVolume"]
-layout_mode = 2
 custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
 text = "80%"
 
 [node name="SFXVolume" type="HBoxContainer" parent="PauseMenu/SettingsPanel/VBoxContainer"]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/SFXVolume"]
-layout_mode = 2
 custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
 text = "SFX Volume"
 
 [node name="Slider" type="HSlider" parent="PauseMenu/SettingsPanel/VBoxContainer/SFXVolume"]
 layout_mode = 2
 size_flags_horizontal = 3
-max_value = 100.0
 value = 80.0
 
 [node name="ValueLabel" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/SFXVolume"]
-layout_mode = 2
 custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
 text = "80%"
 
 [node name="MusicVolume" type="HBoxContainer" parent="PauseMenu/SettingsPanel/VBoxContainer"]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MusicVolume"]
-layout_mode = 2
 custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
 text = "Music Volume"
 
 [node name="Slider" type="HSlider" parent="PauseMenu/SettingsPanel/VBoxContainer/MusicVolume"]
 layout_mode = 2
 size_flags_horizontal = 3
-max_value = 100.0
 value = 60.0
 
 [node name="ValueLabel" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MusicVolume"]
-layout_mode = 2
 custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
 text = "60%"
 
 [node name="MouseSensitivity" type="HBoxContainer" parent="PauseMenu/SettingsPanel/VBoxContainer"]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MouseSensitivity"]
-layout_mode = 2
 custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
 text = "Mouse Sensitivity"
 
 [node name="Slider" type="HSlider" parent="PauseMenu/SettingsPanel/VBoxContainer/MouseSensitivity"]
 layout_mode = 2
 size_flags_horizontal = 3
-max_value = 100.0
 value = 50.0
 
 [node name="ValueLabel" type="Label" parent="PauseMenu/SettingsPanel/VBoxContainer/MouseSensitivity"]
-layout_mode = 2
 custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
 text = "50%"
 
 [node name="BackButton" type="Button" parent="PauseMenu/SettingsPanel/VBoxContainer"]
 layout_mode = 2
 text = "Back"
+
+[node name="DeathPopup" type="CanvasLayer" parent="."]
+process_mode = 3
+visible = false
+
+[node name="DeathPanel" type="Panel" parent="DeathPopup"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="TitleLabel" type="Label" parent="DeathPopup/DeathPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 50.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 36
+text = "YOU DIED"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="DeathPopup/DeathPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_right = 75.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Restart"
+
+[node name="Virtual Joystick" parent="." instance=ExtResource("4_ua6yw")]
+layout_mode = 1
+joystick_location = 1
+only_one_action = false
+action_up = "move_forward"
+action_down = "move_back"
+
+[node name="Virtual Joystick2" parent="." instance=ExtResource("4_ua6yw")]
+layout_mode = 1
+joystick_location = 5
+only_one_action = false
+action_left = "camera_left"
+action_right = "camera_right"
+action_up = "camera_up"
+action_down = "camera_down"
+
+[node name="ActionButtons" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -410.0
+offset_right = -20.0
+offset_bottom = -100.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ActionButtons"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="SettingsButton" type="Button" parent="ActionButtons/VBoxContainer"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Settings"
+
+[node name="FireButton" type="Button" parent="ActionButtons/VBoxContainer"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Fire"
+
+[node name="PunchButton" type="Button" parent="ActionButtons/VBoxContainer"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Punch"
+
+[node name="JumpButton" type="Button" parent="ActionButtons/VBoxContainer"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Jump"
+
+[node name="InteractButton" type="Button" parent="ActionButtons/VBoxContainer"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "Interact"

@@ -1,0 +1,20 @@
+{
+  "name": "man_young_shorts_tats",
+  "type": "CHARACTER_MODEL",
+  "description": "Man; white; teenager; medium hair; no facial hair; tattoos on arms; shorts; tshirt; sneakers",
+  "tags": [
+	"human",
+	"white",
+	"male",
+	"average build",
+	"teen",
+	"realistic",
+	"civilian",
+	"modern",
+	"urban",
+	"casual"
+  ],
+  "customize_colors": ["top","bottom","shoes","skin","hair"],
+  "optional": [],
+  "equipment_position": "standard"
+}

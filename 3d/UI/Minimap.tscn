@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqfdgw71dnugb"]
+
+[ext_resource type="Script" uid="uid://dpjmb73mom111" path="res://3d/UI/minimap.gd" id="1_c2ava"]
+
+[node name="Minimap" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_c2ava")
+map_world_center = Vector3(-40, 0, -70)
+map_world_size = Vector2(200, 180)

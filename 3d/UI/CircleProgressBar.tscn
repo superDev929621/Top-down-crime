@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3 uid="uid://cgvaxs6tetf5y"]
+
+[ext_resource type="Script" uid="uid://dccfshgvcdwqr" path="res://3d/UI/circle_progress_bar.gd" id="1_tn3yq"]
+[ext_resource type="Texture2D" uid="uid://c8scijw1v8mt6" path="res://3d/UI/CircularProgressBar.png" id="2_mci2e"]
+[ext_resource type="FontFile" uid="uid://deaq2kolkyih3" path="res://3d/UI/Xolonium-Bold.ttf" id="3_8gyrk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tn3yq"]
+font_size = 25
+font_color = Color(1, 0, 0, 1)
+outline_size = 3
+
+[node name="CircleProgressBar" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tn3yq")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 4
+texture_under = ExtResource("2_mci2e")
+texture_progress = ExtResource("2_mci2e")
+tint_under = Color(0.431754, 0.377304, 0.345279, 1)
+tint_progress = Color(0, 1, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.5
+offset_top = -36.5
+offset_right = 55.5
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.99966, 0.125935, 0.0876014, 1)
+theme_override_fonts/font = ExtResource("3_8gyrk")
+theme_override_font_sizes/font_size = 25
+text = "100%"
+label_settings = SubResource("LabelSettings_tn3yq")
+horizontal_alignment = 1
+vertical_alignment = 1

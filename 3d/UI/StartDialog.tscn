@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=3 uid="uid://c7qg8vvy7se6h"]
+
+[ext_resource type="Script" uid="uid://o6vofvkmf3n3" path="res://3d/UI/start_dialog.gd" id="1_dk68b"]
+[ext_resource type="Texture2D" uid="uid://dcob034f344ou" path="res://3d/load.png" id="2_r2yrk"]
+[ext_resource type="StyleBox" uid="uid://42pq3no47s2v" path="res://3d/UI/normal.tres" id="3_aobov"]
+
+[node name="StartDialog" type="CanvasLayer"]
+script = ExtResource("1_dk68b")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_r2yrk")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+z_index = 2
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Escape from Danger"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="VBoxContainer"]
+z_index = 2
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("3_aobov")
+text = "Start"
+flat = true
+
+[node name="SettingButton" type="Button" parent="VBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("3_aobov")
+text = "Setting"
+flat = true
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = ExtResource("3_aobov")
+text = "Exit"
+flat = true

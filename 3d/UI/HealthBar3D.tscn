@@ -1,0 +1,74 @@
+[gd_scene load_steps=3 format=3 uid="uid://r6rs1xeewddd"]
+
+[ext_resource type="Script" uid="uid://dumux10mlabb0" path="res://3d/UI/health_bar_3d.gd" id="1_7p7ui"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_env2e"]
+viewport_path = NodePath("SubViewport")
+
+[node name="HealthBar3d" type="Node3D"]
+script = ExtResource("1_7p7ui")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+size = Vector2i(120, 35)
+
+[node name="Control" type="Control" parent="SubViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="SubViewport/Control"]
+custom_minimum_size = Vector2(124, 20)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 132.0
+offset_bottom = 25.0
+color = Color(0.2, 0.2, 0.2, 0.698039)
+
+[node name="HealthBar" type="ColorRect" parent="SubViewport/Control"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 7.0
+offset_right = 130.0
+offset_bottom = 23.0
+color = Color(2.40654e-06, 0.70207, 0.218041, 1)
+
+[node name="HealthText" type="Label" parent="SubViewport/Control"]
+visible = false
+custom_minimum_size = Vector2(100, 15)
+layout_mode = 0
+offset_top = 17.0
+offset_right = 100.0
+offset_bottom = 43.0
+text = "100/100"
+horizontal_alignment = 1
+
+[node name="HealthBarBg" type="ColorRect" parent="SubViewport/Control"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.301961, 0.301961, 0.301961, 0.8)
+
+[node name="ArmorBar" type="ColorRect" parent="SubViewport/Control"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 7.0
+offset_right = 130.0
+offset_bottom = 23.0
+color = Color(2.40654e-06, 0.70207, 0.218041, 1)
+
+[node name="ArmorBarBg" type="ColorRect" parent="SubViewport/Control"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.301961, 0.301961, 0.301961, 0.8)
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+billboard = 1
+texture = SubResource("ViewportTexture_env2e")

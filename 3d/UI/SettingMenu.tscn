@@ -1,0 +1,195 @@
+[gd_scene load_steps=9 format=3 uid="uid://5fty82lht8h4"]
+
+[ext_resource type="Script" uid="uid://hlq16ay03c8d" path="res://3d/UI/setting_menu.gd" id="1_06cjj"]
+[ext_resource type="StyleBox" uid="uid://hqcpt7gf03e4" path="res://3d/UI/hover.tres" id="2_48qoe"]
+[ext_resource type="StyleBox" uid="uid://42pq3no47s2v" path="res://3d/UI/normal.tres" id="3_v7gig"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oud6s"]
+bg_color = Color(2.59906e-06, 0.676925, 0.750452, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1duu"]
+bg_color = Color(1, 0.353398, 0.154075, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 10.0
+expand_margin_top = 15.0
+expand_margin_right = 10.0
+expand_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06cjj"]
+bg_color = Color(0.458421, 0.627455, 0.718936, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48qoe"]
+bg_color = Color(0, 0.724647, 0.226197, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 15.0
+expand_margin_top = 10.0
+expand_margin_right = 15.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7gig"]
+bg_color = Color(0.592157, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 10.0
+expand_margin_top = 15.0
+expand_margin_right = 10.0
+expand_margin_bottom = 15.0
+
+[node name="SettingMenu" type="CanvasLayer"]
+script = ExtResource("1_06cjj")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oud6s")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="ScanvengeButton" type="Button" parent="Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 35
+theme_override_styles/hover = ExtResource("2_48qoe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b1duu")
+theme_override_styles/normal = ExtResource("3_v7gig")
+text = "Scavenge"
+
+[node name="RelaxedButton" type="Button" parent="Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+theme_override_styles/hover = ExtResource("2_48qoe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b1duu")
+theme_override_styles/normal = ExtResource("3_v7gig")
+text = "Relaxed"
+
+[node name="BalancedButton" type="Button" parent="Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 35
+theme_override_styles/hover = ExtResource("2_48qoe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b1duu")
+theme_override_styles/normal = ExtResource("3_v7gig")
+text = "Balanced"
+
+[node name="SurvivalButton" type="Button" parent="Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 35
+theme_override_styles/hover = ExtResource("2_48qoe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b1duu")
+theme_override_styles/normal = ExtResource("3_v7gig")
+text = "Survival"
+
+[node name="ExtremeButton" type="Button" parent="Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 35
+theme_override_styles/hover = ExtResource("2_48qoe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b1duu")
+theme_override_styles/normal = ExtResource("3_v7gig")
+text = "Extreme"
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_06cjj")
+text = "Welcome to our game! We hope you enjoy it!
+*Please select difficulty*"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 35
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+
+[node name="ApplyButton" type="Button" parent="Panel/HBoxContainer2"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_48qoe")
+text = "Confirm"
+
+[node name="BackButton" type="Button" parent="Panel/HBoxContainer2"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_v7gig")
+text = "Back"
+
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer/ScanvengeButton" to="." method="_on_scanvenge_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer/RelaxedButton" to="." method="_on_relaxed_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer/BalancedButton" to="." method="_on_balanced_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer/SurvivalButton" to="." method="_on_survival_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/HBoxContainer/ExtremeButton" to="." method="_on_extreme_button_pressed"]

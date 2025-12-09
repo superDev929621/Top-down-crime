@@ -1,0 +1,4167 @@
+[gd_scene load_steps=66 format=3 uid="uid://jtl1xfymweof"]
+
+[ext_resource type="PackedScene" uid="uid://cgvaxs6tetf5y" path="res://3d/UI/CircleProgressBar.tscn" id="1_0grsi"]
+[ext_resource type="FontFile" uid="uid://deaq2kolkyih3" path="res://3d/UI/Xolonium-Bold.ttf" id="1_82xpp"]
+[ext_resource type="Script" uid="uid://cixkdajg8roae" path="res://3d/UI/game_ui.gd" id="1_dy1gr"]
+[ext_resource type="Texture2D" uid="uid://ol6r2ksr2ef3" path="res://icons/69a1e2f63f367be669eff3ac21b267a0.png" id="2_dy1gr"]
+[ext_resource type="PackedScene" uid="uid://cqfdgw71dnugb" path="res://3d/UI/Minimap.tscn" id="2_ptnku"]
+[ext_resource type="PackedScene" uid="uid://nll2b34ptp17" path="res://3d/UI/HealthBar.tscn" id="2_secff"]
+[ext_resource type="StyleBox" uid="uid://sns8tbmbp35n" path="res://3d/UI/focus.tres" id="3_3fhgt"]
+[ext_resource type="Texture2D" uid="uid://b4h1jqwajun0x" path="res://icons/check1.png" id="3_c18s7"]
+[ext_resource type="Texture2D" uid="uid://b1kph5t4kqyc1" path="res://icons/close.png" id="3_pfne0"]
+[ext_resource type="StyleBox" uid="uid://hqcpt7gf03e4" path="res://3d/UI/hover.tres" id="4_3dk6j"]
+[ext_resource type="StyleBox" uid="uid://42pq3no47s2v" path="res://3d/UI/normal.tres" id="5_wsh7r"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="7_rkc1t"]
+[ext_resource type="Texture2D" uid="uid://rbo8r4ehvlkm" path="res://icons/key/0.png" id="7_s3sb3"]
+[ext_resource type="Texture2D" uid="uid://bdu0upp5drmgn" path="res://icons/target.png" id="8_e7xm4"]
+[ext_resource type="Texture2D" uid="uid://c2w2w4rseq6i2" path="res://icons/key/1.png" id="8_fk0ay"]
+[ext_resource type="Texture2D" uid="uid://c0mh78kgc8p0p" path="res://icons/sticky-note.png" id="8_pqd0r"]
+[ext_resource type="Texture2D" uid="uid://c8scijw1v8mt6" path="res://3d/UI/CircularProgressBar.png" id="9_cm37c"]
+[ext_resource type="Texture2D" uid="uid://d3mulq3x21s24" path="res://icons/key/2.png" id="9_me1vf"]
+[ext_resource type="Texture2D" uid="uid://qsfn87qrn40j" path="res://icons/key/3.png" id="10_xddk8"]
+[ext_resource type="Texture2D" uid="uid://b2e1lfal425ei" path="res://icons/box.png" id="11_4y2j6"]
+[ext_resource type="AudioStream" uid="uid://bvx6pbbxgej7s" path="res://audio/pick.wav" id="11_c18s7"]
+[ext_resource type="Texture2D" uid="uid://pdijqmqyntfa" path="res://icons/key/4.png" id="11_smc2t"]
+[ext_resource type="Texture2D" uid="uid://bbnn6gw5m1kx0" path="res://icons/key/5.png" id="12_r617c"]
+[ext_resource type="Texture2D" uid="uid://ch130fl6upj6g" path="res://icons/map.png" id="14_j02em"]
+[ext_resource type="Texture2D" uid="uid://cnsyokd8o0bgt" path="res://icons/Screenshot_1.png" id="15_3dk6j"]
+[ext_resource type="Texture2D" uid="uid://cno6aqvsxrq0x" path="res://icons/Screenshot_2.png" id="16_g7rd5"]
+[ext_resource type="Texture2D" uid="uid://bq1o068f7q0mq" path="res://icons/reload.png" id="16_pqd0r"]
+[ext_resource type="Texture2D" uid="uid://d0eupnvqikpfx" path="res://icons/Screenshot_3.png" id="17_ptnku"]
+[ext_resource type="Texture2D" uid="uid://e1iejx4t8u5h" path="res://icons/Screenshot_4.png" id="18_j02em"]
+[ext_resource type="Texture2D" uid="uid://u772ilqfwkqq" path="res://icons/Screenshot_5.png" id="19_cm37c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33bmd"]
+bg_color = Color(5.77569e-07, 0.59708, 0.732932, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ox6gt"]
+bg_color = Color(0.823575, 1.78084e-05, 0.568567, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wwmgr"]
+bg_color = Color(0.358011, 0.375751, 0.20276, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fb3ti"]
+bg_color = Color(0.690196, 1, 0.262745, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s3sb3"]
+bg_color = Color(1, 0.200719, 0.0580869, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fk0ay"]
+bg_color = Color(0.730726, 0.520642, 0.693163, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_me1vf"]
+bg_color = Color(0.345511, 0.725841, 0.862949, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_3fhgt"]
+font = ExtResource("1_82xpp")
+font_size = 28
+font_color = Color(0.642919, 0, 0.0692744, 1)
+outline_size = 3
+outline_color = Color(0.730982, 0.730983, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3dk6j"]
+font = ExtResource("1_82xpp")
+font_size = 28
+font_color = Color(1, 1, 0.0980392, 1)
+outline_size = 3
+outline_color = Color(0.443661, 0.16821, 0.0754719, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jt5gi"]
+bg_color = Color(0.152941, 0.152941, 0.152941, 0.603922)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_cm37c"]
+font = ExtResource("1_82xpp")
+font_size = 24
+font_color = Color(1, 0.145098, 0.329412, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s2b3k"]
+bg_color = Color(0.152941, 0.152941, 0.152941, 0.603922)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_pqd0r"]
+font = ExtResource("1_82xpp")
+font_size = 28
+font_color = Color(0, 0, 0.92549, 1)
+outline_size = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dy1gr"]
+bg_color = Color(0, 0, 0, 0.403922)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c18s7"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.900285, 0, 0.406822, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hsehd"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_secff"]
+bg_color = Color(0.258824, 0.317647, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dn05"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.864586, 0.538535, 0.418893, 1)
+corner_radius_top_right = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rkc1t"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_bottom = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e7xm4"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5fp7j"]
+bg_color = Color(0.996078, 0, 0.878431, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.911997, 0, 0.311032, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g7rd5"]
+bg_color = Color(6.31716e-08, 0.0511747, 0.153938, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cm37c"]
+bg_color = Color(0.295867, 0.295867, 0.295866, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.973535, 0.973535, 0.973535, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptnku"]
+bg_color = Color(0, 0.235294, 0.6, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j02em"]
+bg_color = Color(0.25195, 0.559145, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tnk43"]
+bg_color = Color(0.314998, 0.614173, 0.934984, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pfne0"]
+bg_color = Color(0.235294, 0.215686, 0.203922, 0.513726)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pqd0r"]
+bg_color = Color(1, 0.151096, 0.790776, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4y2j6"]
+bg_color = Color(0.34125, 0.59196, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_asp0m"]
+bg_color = Color(1, 0.313174, 0.457823, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3ki1"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.910335, 0, 0.326825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3dk6j"]
+bg_color = Color(0.392157, 0.372549, 0.376471, 0.572549)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3fhgt"]
+bg_color = Color(0.6, 0.6, 0.6, 0.360784)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.915545, 0, 0.273541, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wsh7r"]
+bg_color = Color(0.207843, 0.447059, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+
+[sub_resource type="Theme" id="Theme_j02em"]
+
+[node name="GameUi" type="CanvasLayer" node_paths=PackedStringArray("my_busket", "Collectible", "MediumPanels", "ActiveTools", "Static_Equipment", "keys", "quest_content_approved") groups=["game_ui"]]
+script = ExtResource("1_dy1gr")
+my_busket = [NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button2"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button3"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button4"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button5"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button6"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button7"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button8"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button9"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button10"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button11"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button12"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button13"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button14"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button15"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button16"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button17"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button18"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button19"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button20"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button21"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button22"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button23"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button24"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button25"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button26"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button27"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button28"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button29"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button30"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button31"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button32")]
+Collectible = [NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button2"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button3"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button4"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button5"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button6"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button7"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button8"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button9"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button10"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button11"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button12"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button13"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button14"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button15"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button16"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button17"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button18"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button19"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button20"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button21"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button22"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button23"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button24"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button25"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button26"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button27"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button28"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button29"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button30"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button31"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button32"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button33"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button34"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button35"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button36"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button37"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button38"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button39"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button40"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button40"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button41"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button42"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button43"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button44"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button45"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button46"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button47"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button48"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button49"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button50"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button51"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button52"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button53"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button54"), NodePath("VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button55")]
+MediumPanels = [NodePath("VBoxContainer/MediumBar/Panel"), NodePath("VBoxContainer/MediumBar/Panel2"), NodePath("VBoxContainer/MediumBar/Panel3")]
+ActiveTools = [NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button2"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button3"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button4"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button5"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button6"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button7"), NodePath("VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button8")]
+Static_Equipment = [NodePath("VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button"), NodePath("VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button2"), NodePath("VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button3"), NodePath("VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button4"), NodePath("VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button5"), NodePath("VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button6"), NodePath("VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button7"), NodePath("VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button8")]
+keys = [NodePath("VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/ammo"), NodePath("VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/food"), NodePath("VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/cloth"), NodePath("VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/medical"), NodePath("VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/delivery"), NodePath("VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/toolbox")]
+quest_content_approved = [NodePath("VBoxContainer/MediumBar/quest/HBoxContainer3/check_approved"), NodePath("VBoxContainer/MediumBar/quest/HBoxContainer3/check_approved2"), NodePath("VBoxContainer/MediumBar/quest/HBoxContainer3/check_approved3"), NodePath("VBoxContainer/MediumBar/quest/HBoxContainer3/check_approved4"), NodePath("VBoxContainer/MediumBar/quest/HBoxContainer3/check_approved5")]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TopBar" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="HelpButton" type="Button" parent="VBoxContainer/TopBar"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = ExtResource("3_3fhgt")
+theme_override_styles/hover = ExtResource("4_3dk6j")
+theme_override_styles/normal = ExtResource("5_wsh7r")
+text = "Help"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopBar/VBoxContainer"]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_33bmd")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ox6gt")
+step = 1.0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(35, 0)
+layout_mode = 2
+texture = ExtResource("3_c18s7")
+expand_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/TopBar/VBoxContainer"]
+layout_mode = 2
+
+[node name="moneybar" type="ProgressBar" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_wwmgr")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fb3ti")
+max_value = 100000.0
+step = 1.0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer2"]
+visible = false
+custom_minimum_size = Vector2(35, 0)
+layout_mode = 2
+texture = ExtResource("3_c18s7")
+expand_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/TopBar/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="ammo" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_s3sb3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fk0ay")
+theme_override_styles/normal = SubResource("StyleBoxFlat_me1vf")
+
+[node name="Label" type="Label" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/ammo"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/ammo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_s3sb3")
+expand_mode = 2
+
+[node name="food" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_s3sb3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fk0ay")
+theme_override_styles/normal = SubResource("StyleBoxFlat_me1vf")
+
+[node name="Label" type="Label" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/food"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/food"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_fk0ay")
+expand_mode = 2
+
+[node name="cloth" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_s3sb3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fk0ay")
+theme_override_styles/normal = SubResource("StyleBoxFlat_me1vf")
+
+[node name="Label" type="Label" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/cloth"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/cloth"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_me1vf")
+expand_mode = 2
+
+[node name="medical" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_s3sb3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fk0ay")
+theme_override_styles/normal = SubResource("StyleBoxFlat_me1vf")
+
+[node name="Label" type="Label" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/medical"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/medical"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_xddk8")
+expand_mode = 2
+
+[node name="delivery" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_s3sb3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fk0ay")
+theme_override_styles/normal = SubResource("StyleBoxFlat_me1vf")
+
+[node name="Label" type="Label" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/delivery"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/delivery"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_smc2t")
+expand_mode = 2
+
+[node name="toolbox" type="Button" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_s3sb3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fk0ay")
+theme_override_styles/normal = SubResource("StyleBoxFlat_me1vf")
+
+[node name="Label" type="Label" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/toolbox"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/toolbox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_r617c")
+expand_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/TopBar"]
+layout_mode = 2
+
+[node name="kill" type="Label" parent="VBoxContainer/TopBar/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.968627, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 28
+text = "Kill:0"
+label_settings = SubResource("LabelSettings_3fhgt")
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="VBoxContainer/TopBar/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.960784, 0.376471, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 25
+text = "Cash:0"
+label_settings = SubResource("LabelSettings_3dk6j")
+vertical_alignment = 1
+
+[node name="CloseBox" type="Button" parent="VBoxContainer/TopBar"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopBar/CloseBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pfne0")
+expand_mode = 2
+
+[node name="MediumBar" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="quest" type="VBoxContainer" parent="VBoxContainer/MediumBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MediumBar/quest"]
+visible = false
+layout_mode = 2
+
+[node name="quest_title" type="Label" parent="VBoxContainer/MediumBar/quest/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_jt5gi")
+text = "Hello. please follow quest"
+label_settings = SubResource("LabelSettings_cm37c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/MediumBar/quest"]
+visible = false
+layout_mode = 2
+
+[node name="quest_content" type="Label" parent="VBoxContainer/MediumBar/quest/HBoxContainer2"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_s2b3k")
+text = "dsfsadfdasfdsfsdaf"
+label_settings = SubResource("LabelSettings_pqd0r")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/MediumBar/quest"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MediumBar/quest/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="check_approved" type="TextureRect" parent="VBoxContainer/MediumBar/quest/HBoxContainer3"]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("3_c18s7")
+expand_mode = 2
+
+[node name="check_approved2" type="TextureRect" parent="VBoxContainer/MediumBar/quest/HBoxContainer3"]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("3_c18s7")
+expand_mode = 2
+
+[node name="check_approved3" type="TextureRect" parent="VBoxContainer/MediumBar/quest/HBoxContainer3"]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("3_c18s7")
+expand_mode = 2
+
+[node name="check_approved4" type="TextureRect" parent="VBoxContainer/MediumBar/quest/HBoxContainer3"]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("3_c18s7")
+expand_mode = 2
+
+[node name="check_approved5" type="TextureRect" parent="VBoxContainer/MediumBar/quest/HBoxContainer3"]
+visible = false
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("3_c18s7")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/quest/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="open_quest" type="Button" parent="VBoxContainer/MediumBar/quest"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/quest/open_quest"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_pqd0r")
+expand_mode = 2
+
+[node name="close_quest" type="Button" parent="VBoxContainer/MediumBar/quest"]
+visible = false
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/quest/close_quest"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pfne0")
+expand_mode = 2
+
+[node name="Minimap" parent="VBoxContainer/MediumBar/quest" instance=ExtResource("2_ptnku")]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 10
+map_margin = Vector2(5, 5)
+
+[node name="Reloading" type="TextureProgressBar" parent="VBoxContainer/MediumBar"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+fill_mode = 4
+texture_under = ExtResource("9_cm37c")
+texture_progress = ExtResource("9_cm37c")
+tint_under = Color(0.368627, 0.368627, 0.368627, 0)
+tint_progress = Color(0.137743, 0.0306864, 0.0084428, 1)
+
+[node name="Panel" type="Panel" parent="VBoxContainer/MediumBar"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy1gr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MediumBar/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/MediumBar/Panel/VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 4
+
+[node name="Button" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_c18s7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button2" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_c18s7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button2"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button3" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_c18s7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button3"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button4" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_c18s7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button4"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button5" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_c18s7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button5"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button6" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_c18s7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button6"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button7" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_c18s7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button7"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button8" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_c18s7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/GridContainer/Button8"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_rkc1t")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MediumBar/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_e7xm4")
+horizontal_scroll_mode = 0
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+columns = 4
+
+[node name="Button" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button2" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button2"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button3" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button3"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button4" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button4"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button5" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button5"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button6" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button6"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button7" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button7"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button8" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button8"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button9" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button9"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button9"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button10" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button10"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button10"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button11" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button11"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button11"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "11"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button12" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button12"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button12"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button13" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button13"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button13"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "13"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button14" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button14"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button14"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "14"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button15" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button15"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button15"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button16" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button16"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button16"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "16"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button17" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button17"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button17"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "17"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button18" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button18"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button18"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "18"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button19" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button19"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button19"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "19"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button20" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button20"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button20"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button21" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button21"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button21"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "21"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button22" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button22"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button22"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "22"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button23" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button23"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button23"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "23"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button24" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button24"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button24"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "24"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button25" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button25"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button25"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "25"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button26" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button26"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button26"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "26"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button27" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button27"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button27"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "27"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button28" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button28"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button28"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "28"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button29" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button29"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button29"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "29"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button30" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button30"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button30"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button31" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button31"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button31"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "31"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button32" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fp7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button32"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel/VBoxContainer/ScrollContainer/GridContainer/Button32"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -25.0
+offset_right = 19.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "32"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ApplyButton" type="Button" parent="VBoxContainer/MediumBar/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxFlat_g7rd5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cm37c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ptnku")
+theme_override_styles/normal = SubResource("StyleBoxFlat_j02em")
+text = "Apply to Player"
+
+[node name="Panel2" type="Panel" parent="VBoxContainer/MediumBar"]
+visible = false
+custom_minimum_size = Vector2(200, 400)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MediumBar/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel2/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_tnk43")
+text = "Information"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/MediumBar/Panel2/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("1_82xpp")
+theme_override_font_sizes/normal_font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_pfne0")
+text = "This is standard gun.
+ - 4.5kg
+ - 8/3"
+
+[node name="Button" type="Button" parent="VBoxContainer/MediumBar/Panel2/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxFlat_g7rd5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cm37c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ptnku")
+theme_override_styles/normal = SubResource("StyleBoxFlat_j02em")
+text = "Buy"
+
+[node name="Button2" type="Button" parent="VBoxContainer/MediumBar/Panel2/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_pqd0r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4y2j6")
+theme_override_styles/normal = SubResource("StyleBoxFlat_asp0m")
+text = "Sell
+"
+
+[node name="Panel3" type="Panel" parent="VBoxContainer/MediumBar"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MediumBar/Panel3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 3
+columns = 4
+
+[node name="Button" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button2" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button3" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button4" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button5" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button6" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button7" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button8" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button9" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button9"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button10" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button10"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button11" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button11"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button12" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button12"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button13" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button13"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button14" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button14"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button15" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button15"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button16" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button16"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button17" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button17"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button18" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button18"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button19" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button19"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button20" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button20"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button21" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button21"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button22" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button22"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button23" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button23"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button24" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button24"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button25" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button25"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button26" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button26"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button27" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button27"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button28" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button28"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button29" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button29"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button30" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button30"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button31" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button31"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button32" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button32"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button33" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button33"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button34" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button34"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button35" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button35"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button36" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button36"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button37" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button37"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button38" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button38"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button39" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button39"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button40" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button40"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button41" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button41"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button42" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button42"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button43" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button43"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button44" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button44"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button45" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button45"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button46" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button46"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button47" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button47"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button48" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button48"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button49" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button49"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button50" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button50"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button51" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button51"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button52" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button52"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button53" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button53"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button54" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button54"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Button55" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer"]
+visible = false
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxFlat_v3ki1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer/ScrollContainer/GridContainer/Button55"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="PurchaseButton" type="Button" parent="VBoxContainer/MediumBar/Panel3/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxFlat_g7rd5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cm37c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ptnku")
+theme_override_styles/normal = SubResource("StyleBoxFlat_j02em")
+text = "Add to Cart"
+
+[node name="closeBtn" type="Button" parent="VBoxContainer/MediumBar/Panel3"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -60.0
+offset_bottom = 60.0
+grow_horizontal = 0
+size_flags_horizontal = 10
+size_flags_vertical = 0
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/Panel3/closeBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pfne0")
+expand_mode = 2
+
+[node name="OpenBox" type="Button" parent="VBoxContainer/MediumBar"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 8
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MediumBar/OpenBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_4y2j6")
+expand_mode = 2
+
+[node name="BottomBar" type="HBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+alignment = 1
+
+[node name="HealthBar" parent="VBoxContainer/BottomBar" instance=ExtResource("2_secff")]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" parent="VBoxContainer/BottomBar/HealthBar" index="0"]
+offset_right = 51.0
+
+[node name="Water" parent="VBoxContainer/BottomBar" instance=ExtResource("1_0grsi")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="TextureProgressBar" parent="VBoxContainer/BottomBar/Water" index="0"]
+tint_under = Color(0.729246, 0.947393, 1, 1)
+tint_progress = Color(0, 0.392157, 1, 1)
+
+[node name="Label" parent="VBoxContainer/BottomBar/Water" index="1"]
+theme_override_colors/font_color = Color(0, 0.300592, 0.177098, 1)
+
+[node name="Energy" parent="VBoxContainer/BottomBar" instance=ExtResource("1_0grsi")]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="TextureProgressBar" parent="VBoxContainer/BottomBar/Energy" index="0"]
+tint_under = Color(0.862166, 1, 0.759172, 1)
+tint_progress = Color(0, 0.582465, 5.77569e-07, 1)
+
+[node name="Label" parent="VBoxContainer/BottomBar/Energy" index="1"]
+theme_override_colors/font_color = Color(1.0324e-05, 0.157254, 0.485826, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/BottomBar"]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/BottomBar/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/focus = SubResource("StyleBoxFlat_3dk6j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3fhgt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button"]
+layout_mode = 1
+offset_right = 19.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bullet_amount" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_wsh7r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button2" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/focus = SubResource("StyleBoxFlat_3dk6j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3fhgt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button2"]
+layout_mode = 1
+offset_right = 19.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bullet_amount" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button2"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_wsh7r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button3" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 4
+theme_override_styles/focus = SubResource("StyleBoxFlat_3dk6j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3fhgt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button3"]
+layout_mode = 1
+offset_right = 19.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bullet_amount" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button3"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_wsh7r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button4" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 4
+theme_override_styles/focus = SubResource("StyleBoxFlat_3dk6j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3fhgt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button4"]
+layout_mode = 1
+offset_right = 19.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bullet_amount" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button4"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_wsh7r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/BottomBar/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button5" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 4
+theme_override_styles/focus = SubResource("StyleBoxFlat_3dk6j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3fhgt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button5"]
+layout_mode = 1
+offset_right = 19.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bullet_amount" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button5"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_wsh7r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button6" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 4
+theme_override_styles/focus = SubResource("StyleBoxFlat_3dk6j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3fhgt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button6"]
+layout_mode = 1
+offset_right = 19.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bullet_amount" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button6"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_wsh7r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button7" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 4
+theme_override_styles/focus = SubResource("StyleBoxFlat_3dk6j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3fhgt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button7"]
+layout_mode = 1
+offset_right = 19.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bullet_amount" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button7"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_wsh7r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button8" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 4
+theme_override_styles/focus = SubResource("StyleBoxFlat_3dk6j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3fhgt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hsehd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_secff")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button8"]
+layout_mode = 1
+offset_right = 19.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.34208, 0, 0.131667, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_5dn05")
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bullet_amount" type="Label" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button8"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_wsh7r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button9" type="Button" parent="VBoxContainer/BottomBar"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/Button9"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_dy1gr")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Button10" type="Button" parent="VBoxContainer/BottomBar"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/normal = ExtResource("5_wsh7r")
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/Button10"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_j02em")
+texture = ExtResource("14_j02em")
+stretch_mode = 3
+
+[node name="Fire_button" type="Button" parent="VBoxContainer/BottomBar"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/Fire_button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_e7xm4")
+expand_mode = 2
+
+[node name="Reload_button" type="Button" parent="VBoxContainer/BottomBar"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/BottomBar/Reload_button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_pqd0r")
+expand_mode = 2
+
+[node name="Virtual Joystick" parent="." instance=ExtResource("7_rkc1t")]
+visible = false
+anchors_preset = 0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_top = 0.0
+offset_bottom = 200.0
+grow_vertical = 1
+joystick_location = 4
+only_show_while_playing = false
+only_one_action = false
+action_up = "move_forward"
+action_down = "move_back"
+
+[node name="Virtual Joystick2" parent="." instance=ExtResource("7_rkc1t")]
+visible = false
+anchors_preset = 0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_top = 0.0
+offset_bottom = 200.0
+grow_vertical = 1
+joystick_location = 5
+only_show_while_playing = false
+only_one_action = false
+action_left = "camera_left"
+action_right = "camera_right"
+action_up = "camera_up"
+action_down = "camera_down"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_c18s7")
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "1. Game Introduction
+In this 3D survival shooter, players assume the role of a customizable duck character who battles enemy ducks throughout the day and night cycle.
+The core gameplay involves exploring a vast map, searching for supplies, using collectibles to earn money in the market, and defeating all enemy ducks.
+Players must find various collectibles (ammo boxes, medical boxes, clothing boxes, food boxes, tool boxes, and delivery boxes) in randomly generated crates.
+Players must earn money by killing enemies and selling collectibles in the store.
+The game is won when the number of kills reaches 100 and $20,000 is earned.
+
+2. Controls
+PC Controls
+- WASD: Move player
+- Mouse: Aim and navigate
+- Left-click: Shoot (when equipped)
+- F key/Interaction button: Open chest/move to combat
+- ESC: Pause game/Open menu
+- Number keys 1-8: Quickly select a weapon from an equipment slot
+- U key:
+	Purchase an item from the shop (when an item is selected)
+	Apply an item to the player from the inventory
+- X key: Remove the selected item from the inventory/shop
+- Home button: Return to base
+
+Mobile/Touch Controls
+- Virtual joystick (left): Move player
+- Virtual joystick (right): Rotate player
+- Touch: Aim and rotate player
+- Double-tap: Shoot (when equipped)
+- Open chest button: Interact with objects
+- Shop:
+	Tap an item: Select an item from the inventory/shop
+	Double-tap: Quickly use an item (purchase/apply)
+- Interaction button: Access menus and actions
+- Home button: Return to base
+
+3. Special Options
+- Weapons
+	Most firearms require ammunition, have varying damage, and fire toward a target.
+	When the player picks up a grenade, the launch range and size are displayed on the screen, and the player can fire it like any other weapon.
+	When the player picks up a mine, the player must use the shooting method to place it.
+- Clothing
+	The clothing box contains a bulletproof vest and a hat (with varying defenses) that reduce direct damage from enemies.
+	Each time the player is hit by an enemy bullet, the bulletproof vest reduces direct damage, but both the vest and hat will gradually break.
+	Players should frequently replace their bulletproof vest and hat to maintain their defenses."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.835294, 1, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 28
+text = " Base 
+ - Custom Player"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("15_3dk6j")
+expand_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("16_g7rd5")
+expand_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.835294, 1, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 28
+text = " - Shop"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer2/HBoxContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("17_ptnku")
+expand_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("18_j02em")
+expand_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.835294, 1, 0, 1)
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 28
+text = " - Go to the battlefield"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer3"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer3/HBoxContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("18_j02em")
+expand_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer3/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("19_cm37c")
+expand_mode = 2
+
+[node name="ExitButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("1_82xpp")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = ExtResource("3_3fhgt")
+theme_override_styles/hover = ExtResource("4_3dk6j")
+theme_override_styles/normal = ExtResource("5_wsh7r")
+text = "Close"
+
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/HelpButton" to="." method="_on_help_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/HelpButton" to="." method="_on_help_button_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/TopBar/HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer/ProgressBar" to="." method="_on_progress_bar_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer/ProgressBar" to="." method="_on_progress_bar_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer/TextureRect" to="." method="_on_texture_rect_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer/TextureRect" to="." method="_on_texture_rect_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer2/moneybar" to="." method="_on_moneybar_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer2/moneybar" to="." method="_on_moneybar_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer2/TextureRect" to="." method="_on_texture_rect_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer2/TextureRect" to="." method="_on_texture_rect_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/ammo" to="." method="_on_ammo_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/ammo" to="." method="_on_ammo_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/ammo" to="." method="_on_ammo_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/food" to="." method="_on_food_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/food" to="." method="_on_food_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/food" to="." method="_on_food_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/cloth" to="." method="_on_cloth_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/cloth" to="." method="_on_cloth_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/cloth" to="." method="_on_cloth_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/medical" to="." method="_on_medical_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/medical" to="." method="_on_medical_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/medical" to="." method="_on_medical_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/delivery" to="." method="_on_delivery_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/delivery" to="." method="_on_delivery_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/delivery" to="." method="_on_delivery_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/toolbox" to="." method="_on_toolbox_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/toolbox" to="." method="_on_toolbox_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/TopBar/VBoxContainer/HBoxContainer3/toolbox" to="." method="_on_toolbox_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/TopBar/CloseBox" to="." method="_on_close_box_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/TopBar/CloseBox" to="." method="_on_close_box_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/TopBar/CloseBox" to="." method="_on_close_box_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/MediumBar/quest/HBoxContainer" to="." method="_on_h_box_container_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/MediumBar/quest/HBoxContainer" to="." method="_on_h_box_container_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/MediumBar/quest/HBoxContainer2" to="." method="_on_h_box_container_2_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/MediumBar/quest/HBoxContainer2" to="." method="_on_h_box_container_2_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/MediumBar/quest/open_quest" to="." method="_on_open_quest_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/MediumBar/quest/open_quest" to="." method="_on_open_quest_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/MediumBar/quest/open_quest" to="." method="_on_open_quest_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/MediumBar/quest/close_quest" to="." method="_on_close_quest_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/MediumBar/quest/close_quest" to="." method="_on_close_quest_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/MediumBar/quest/close_quest" to="." method="_on_close_quest_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/MediumBar/quest/Minimap" to="." method="_on_minimap_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/MediumBar/quest/Minimap" to="." method="_on_minimap_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/MediumBar/Panel/VBoxContainer/ApplyButton" to="." method="_on_apply_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MediumBar/Panel2/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MediumBar/Panel2/VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/MediumBar/Panel3/VBoxContainer/PurchaseButton" to="." method="_on_purchase_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MediumBar/Panel3/closeBtn" to="." method="_on_close_btn_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/MediumBar/OpenBox" to="." method="_on_open_box_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/MediumBar/OpenBox" to="." method="_on_open_box_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/MediumBar/OpenBox" to="." method="_on_open_box_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/HealthBar" to="." method="_on_health_bar_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/HealthBar" to="." method="_on_health_bar_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button2" to="." method="_on_button_2_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button2" to="." method="_on_button_2_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button3" to="." method="_on_button_3_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button3" to="." method="_on_button_3_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button4" to="." method="_on_button_4_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer/Button4" to="." method="_on_button_4_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button5" to="." method="_on_button_5_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button5" to="." method="_on_button_5_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button6" to="." method="_on_button_6_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button6" to="." method="_on_button_6_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button7" to="." method="_on_button_7_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button7" to="." method="_on_button_7_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button8" to="." method="_on_button_8_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2/Button8" to="." method="_on_button_8_mouse_exited"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/Button9" to="." method="_on_button_9_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/Button9" to="." method="_on_button_9_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/BottomBar/Button9" to="." method="_on_button_9_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/Button10" to="." method="_on_button_10_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/Button10" to="." method="_on_button_10_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/BottomBar/Button10" to="." method="_on_button_10_pressed"]
+[connection signal="button_down" from="VBoxContainer/BottomBar/Fire_button" to="." method="_on_fire_button_button_down"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/Fire_button" to="." method="_on_fire_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/Fire_button" to="." method="_on_fire_button_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/BottomBar/Fire_button" to="." method="_on_fire_button_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/BottomBar/Reload_button" to="." method="_on_reload_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/BottomBar/Reload_button" to="." method="_on_reload_button_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/BottomBar/Reload_button" to="." method="_on_reload_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+
+[editable path="VBoxContainer/BottomBar/HealthBar"]
+[editable path="VBoxContainer/BottomBar/Water"]
+[editable path="VBoxContainer/BottomBar/Energy"]

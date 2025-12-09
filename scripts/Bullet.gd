@@ -17,7 +17,7 @@ func _ready() -> void:
 	
 	# Set collision layers
 	collision_layer = 16  # Projectile layer
-	collision_mask = 5  # Collide with World and Enemy
+	collision_mask = 5  # Collide with World and NPCs
 
 func initialize(direction: Vector3, spawn_position: Vector3) -> void:
 	global_position = spawn_position
@@ -41,9 +41,9 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 func _on_body_entered(body: Node3D) -> void:
-	# Check if hit enemy or world
-	if body.is_in_group("enemy"):
-		# Apply damage if enemy has health
+	# Check if hit NPC (any type: enemy, friend, or civilian) or world
+	if body.is_in_group("npcs"):
+		# Apply damage if NPC has health
 		if body.has_method("take_damage"):
 			body.take_damage(damage)
 		queue_free()

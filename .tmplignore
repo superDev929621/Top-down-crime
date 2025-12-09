@@ -1,5 +1,37 @@
-.DS_Store
-icon.png
-icon.png.import
+# Assets that will be downloaded (replaced by .download files)
+# These originals serve as fallbacks inside the .download templates
 poster.png
-poster.png.import
+icon.png
+textures/skybox.png
+textures/ground_texture.png
+textures/building_texture_1.png
+textures/building_texture_2.png
+textures/building_texture_3.png
+textures/building_texture_4.png
+audio/bg_music.mp3
+audio/car_engine.wav
+audio/car_hit.wav
+audio/footstep.wav
+audio/punch.wav
+audio/shoot.wav
+
+# Configuration files that will become .jinja2 templates
+json/character_colors.json
+json/car_colors.json
+json/roof_colors.json
+json/quests.json
+materials/asphalt_material.tres
+
+# Godot metadata files (auto-generated, not part of template)
+**/*.import
+
+# Export and build artifacts. IMPORTANT: Do not readd or uncomment export_page.html or export_presets.cfg!!!
+#export_page.html
+#export_presets.cfg
+.godot/
+
+# Sprite sheets and animations (static assets, not in GG)
+# None identified in this template currently
+
+# Others
+.DS_Store

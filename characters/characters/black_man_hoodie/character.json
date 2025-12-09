@@ -1,0 +1,21 @@
+{
+  "name": "black_man_hoodie",
+  "type": "CHARACTER_MODEL",
+  "description": "Man; black; young adult; baseball hat; headphones; no facial hair; black long sleeve hoodie; white shirt underneath the hoodie; long pants; sneakers",
+  "tags": [
+	"human",
+	"black",
+	"male",
+	"athletic",
+	"young adult",
+	"realistic",
+	"civilian",
+	"modern",
+	"urban",
+	"casual",
+	"hooded"
+  ],
+  "customize_colors": ["shoes","hair"],
+  "optional": [],
+  "equipment_position": "standard"
+}

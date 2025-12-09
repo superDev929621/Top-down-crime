@@ -1,0 +1,24 @@
+{
+  "name": "cartoon_wwe_wrestler",
+  "type": "CHARACTER_MODEL",
+  "description": "cartoon; WWE wrestler; violet mask; violet tank top with El Chupacabra written on it; tight violet pants; violet shoes; violet gloves",
+  "tags": [
+	"human",
+	"male",
+	"muscular",
+	"adult",
+	"cartoonish",
+	"wrestler",
+	"fighter",
+	"entertainer",
+	"sports",
+	"wrestling",
+	"theatrical",
+	"lucha libre",
+	"masked",
+	"branded"
+  ],
+  "customize_colors": [],
+  "optional": [],
+  "equipment_position": "standard"
+}

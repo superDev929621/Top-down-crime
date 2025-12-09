@@ -1,0 +1,405 @@
+[gd_scene load_steps=35 format=3 uid="uid://bmjhqx1yyvfmd"]
+
+[ext_resource type="Script" uid="uid://bqwxw755doujp" path="res://scripts/Main.gd" id="1_dmyc2"]
+[ext_resource type="PackedScene" uid="uid://c7qg8vvy7se6h" path="res://3d/UI/StartDialog.tscn" id="2_0fjvi"]
+[ext_resource type="PackedScene" uid="uid://5fty82lht8h4" path="res://3d/UI/SettingMenu.tscn" id="3_xow6b"]
+[ext_resource type="PackedScene" uid="uid://cv8xvycxlfjbd" path="res://3d/UI/pausemenu.tscn" id="4_xmfib"]
+[ext_resource type="PackedScene" uid="uid://df31gq2muhv2a" path="res://3d/UI/GameOver.tscn" id="5_0rwda"]
+[ext_resource type="PackedScene" uid="uid://npqmjbwsebgi" path="res://3d/UI/Victory.tscn" id="6_b1iiw"]
+[ext_resource type="PackedScene" uid="uid://ikuqks43dya5" path="res://3d/duck/crosshair.tscn" id="7_fnyvv"]
+[ext_resource type="PackedScene" uid="uid://jtl1xfymweof" path="res://3d/UI/GameUI.tscn" id="8_wkkxk"]
+[ext_resource type="PackedScene" uid="uid://cg5pxc2cqs51d" path="res://3d/UI/Loading.tscn" id="9_0fjvi"]
+[ext_resource type="Script" uid="uid://bmasvyw4vxbjk" path="res://scripts/core/gameloop.gd" id="9_custg"]
+[ext_resource type="Script" uid="uid://brlxixmp2hs7q" path="res://scripts/weather_node.gd" id="10_mh1q6"]
+[ext_resource type="Texture2D" uid="uid://ershm3bg720f" path="res://poster.png" id="11_a1cot"]
+[ext_resource type="Script" uid="uid://c1wcy5xm3dk6l" path="res://scripts/core/collection_spawner.gd" id="12_4ju3w"]
+[ext_resource type="PackedScene" uid="uid://c8pu2rcpcr64g" path="res://3d/Tools/equipment/box/AmmoBox.tscn" id="13_mp570"]
+[ext_resource type="PackedScene" uid="uid://caqfktc0jdel2" path="res://3d/Tools/equipment/box/ClothBox.tscn" id="14_nda5i"]
+[ext_resource type="PackedScene" uid="uid://icxtoa8nrxtg" path="res://3d/Tools/equipment/box/Foodbox.tscn" id="15_frefu"]
+[ext_resource type="PackedScene" uid="uid://c126mve7ywkvk" path="res://3d/Tools/equipment/box/MedicalBox.tscn" id="16_2bw11"]
+[ext_resource type="PackedScene" uid="uid://bgfkfyj5jlg6h" path="res://3d/Tools/equipment/box/DeliveryBox.tscn" id="17_ixmd7"]
+[ext_resource type="PackedScene" uid="uid://bkdq5eak0r065" path="res://3d/Tools/equipment/box/ToolBox.tscn" id="18_kbosc"]
+[ext_resource type="PackedScene" uid="uid://b1ti2lookyq58" path="res://3d/terrain/Base.tscn" id="19_pbps2"]
+[ext_resource type="PackedScene" uid="uid://bjm0tx4h4vjs6" path="res://3d/terrain/Ground.tscn" id="20_iabat"]
+[ext_resource type="Script" uid="uid://bhf41btjd4dww" path="res://scripts/EnemySpawner.gd" id="21_7ekyf"]
+[ext_resource type="PackedScene" uid="uid://buq1ja6cdhccf" path="res://3d/Enemy_human.tscn" id="22_dmyc2"]
+[ext_resource type="Script" uid="uid://beaqwak48l10p" path="res://scripts/camera.gd" id="23_fvfxd"]
+[ext_resource type="PackedScene" uid="uid://ccifxd5nyn44y" path="res://3d/Player_Human.tscn" id="25_0fjvi"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_0fjvi"]
+panorama = ExtResource("11_a1cot")
+
+[sub_resource type="Sky" id="Sky_1iba3"]
+sky_material = SubResource("PanoramaSkyMaterial_0fjvi")
+
+[sub_resource type="Environment" id="Environment_yxlcp"]
+background_mode = 2
+sky = SubResource("Sky_1iba3")
+fog_enabled = true
+fog_light_energy = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_q8u5g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q8u5g"]
+albedo_color = Color(0, 0, 0, 1)
+metallic = 1.0
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_bb450"]
+vertices = PackedVector3Array(-44.5, 0.5, -44.5, -44.5, 0.5, 44.5, 44.5, 0.5, 44.5, 44.5, 0.5, -44.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+sample_partition_type = 2
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 4294901761
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(90, 1, 90)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jlsqs"]
+albedo_color = Color(0.157714, 0.12426, 0.0452375, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(90, 1, 90)
+
+[node name="Main" type="Node3D" node_paths=PackedStringArray("target_position", "start_position")]
+script = ExtResource("1_dmyc2")
+target_position = NodePath("base")
+start_position = NodePath("start_position")
+
+[node name="UI" type="Node3D" parent="."]
+
+[node name="StartDialog" parent="UI" instance=ExtResource("2_0fjvi")]
+visible = false
+
+[node name="SettingDialog" parent="UI" instance=ExtResource("3_xow6b")]
+visible = false
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("4_xmfib")]
+visible = false
+
+[node name="GameOver" parent="UI" instance=ExtResource("5_0rwda")]
+visible = false
+
+[node name="Victory" parent="UI" instance=ExtResource("6_b1iiw")]
+visible = false
+
+[node name="Crosshair" parent="UI" instance=ExtResource("7_fnyvv")]
+
+[node name="GameUI" parent="UI" instance=ExtResource("8_wkkxk")]
+visible = false
+
+[node name="CharacterPanel" type="CanvasLayer" parent="UI" groups=["Characterpanel"]]
+
+[node name="Loading" parent="UI" instance=ExtResource("9_0fjvi")]
+visible = false
+
+[node name="Gameworld" type="Node3D" parent="." node_paths=PackedStringArray("weather_system", "tool_spawner", "enemy_spawner", "ground")]
+script = ExtResource("9_custg")
+weather_system = NodePath("WeatherSystem")
+tool_spawner = NodePath("collection_spawner")
+enemy_spawner = NodePath("enemy_spawner")
+ground = NodePath("Terrain/Ground")
+
+[node name="WeatherSystem" type="Node3D" parent="Gameworld" node_paths=PackedStringArray("world_environment", "directional_light")]
+script = ExtResource("10_mh1q6")
+world_environment = NodePath("WorldEnvironment")
+directional_light = NodePath("DirectionalLight3D")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Gameworld/WeatherSystem"]
+transform = Transform3D(-0.866024, -0.433016, 0.25, 0, 0.499998, 0.866027, -0.500003, 0.75, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="RainParticles" type="GPUParticles3D" parent="Gameworld/WeatherSystem"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Gameworld/WeatherSystem"]
+environment = SubResource("Environment_yxlcp")
+
+[node name="collection_spawner" type="Node3D" parent="Gameworld" node_paths=PackedStringArray("player_start_markers")]
+script = ExtResource("12_4ju3w")
+tool_scenes = Array[PackedScene]([ExtResource("13_mp570"), ExtResource("14_nda5i"), ExtResource("15_frefu"), ExtResource("16_2bw11"), ExtResource("17_ixmd7"), ExtResource("18_kbosc")])
+total_collectibles = 40
+player_start_markers = [NodePath("../collects_positions/pos"), NodePath("../collects_positions/pos2"), NodePath("../collects_positions/pos3"), NodePath("../collects_positions/pos4"), NodePath("../collects_positions/pos5"), NodePath("../collects_positions/pos6"), NodePath("../collects_positions/pos7"), NodePath("../collects_positions/pos8"), NodePath("../collects_positions/pos9"), NodePath("../collects_positions/pos10"), NodePath("../collects_positions/pos11"), NodePath("../collects_positions/pos12"), NodePath("../collects_positions/pos13"), NodePath("../collects_positions/pos14"), NodePath("../collects_positions/pos15"), NodePath("../collects_positions/pos16"), NodePath("../collects_positions/pos17"), NodePath("../collects_positions/pos18"), NodePath("../collects_positions/pos19"), NodePath("../collects_positions/pos20"), NodePath("../collects_positions/pos21"), NodePath("../collects_positions/pos22"), NodePath("../collects_positions/pos23"), NodePath("../collects_positions/pos24"), NodePath("../collects_positions/pos25"), NodePath("../collects_positions/pos26"), NodePath("../collects_positions/pos27"), NodePath("../collects_positions/pos28"), NodePath("../collects_positions/pos29"), NodePath("../collects_positions/pos31"), NodePath("../collects_positions/pos30"), NodePath("../collects_positions/pos32"), NodePath("../collects_positions/pos33"), NodePath("../collects_positions/pos34"), NodePath("../collects_positions/pos35")]
+spawn_radius_min = 2.0
+spawn_radius_max = 5.0
+
+[node name="Terrain" type="Node3D" parent="Gameworld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 57.7336)
+
+[node name="Terrain0" parent="Gameworld/Terrain" instance=ExtResource("19_pbps2")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 32.2281, 0.01, -22.6068)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gameworld/Terrain/Terrain0"]
+transform = Transform3D(-81.6396, 0, 8.74228e-07, 0, 25, 0, -7.13716e-06, 0, -10, 5.73867, 12.49, -100.575)
+mesh = SubResource("BoxMesh_q8u5g")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_q8u5g")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Gameworld/Terrain/Terrain0"]
+transform = Transform3D(-3.56858e-06, 0, -10, 0, 25, 0, 81.6396, 0, -4.37114e-07, -40.1329, 12.49, -64.8042)
+mesh = SubResource("BoxMesh_q8u5g")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_q8u5g")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Gameworld/Terrain/Terrain0"]
+transform = Transform3D(-3.56858e-06, 0, -10, 0, 25, 0, 81.6396, 0, -4.37114e-07, 51.4612, 12.49, -64.8041)
+mesh = SubResource("BoxMesh_q8u5g")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_q8u5g")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Gameworld/Terrain/Terrain0"]
+transform = Transform3D(-81.6396, 0, 8.74228e-07, 0, 25, 0, -7.13716e-06, 0, -10, 5.58128, 12.49, -29.1906)
+mesh = SubResource("BoxMesh_q8u5g")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_q8u5g")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Gameworld/Terrain/Terrain0"]
+transform = Transform3D(-100.16, 0, 7.10405e-06, 0, 4.49173, 0, -8.75628e-06, 0, -81.2609, 5.73866, 27.2876, -64.9768)
+mesh = SubResource("BoxMesh_q8u5g")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_q8u5g")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Gameworld/Terrain/Terrain0"]
+transform = Transform3D(-100.16, 0, 7.10405e-06, 0, 4.49173, 0, -8.75628e-06, 0, -81.2609, 5.73866, -2.4064, -64.9768)
+mesh = SubResource("BoxMesh_q8u5g")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_q8u5g")
+
+[node name="Ground" parent="Gameworld/Terrain" instance=ExtResource("20_iabat")]
+transform = Transform3D(-0.297548, 0, 0.0382804, 0, 0.3, 0, -0.0382804, 0, -0.297548, -45.04, -5.504, -124)
+
+[node name="collects_positions" type="Node3D" parent="Gameworld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.04, 0, -124.648)
+
+[node name="pos" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.4653, 0, -34.6448)
+
+[node name="pos2" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.8086, 0, 0.288699)
+
+[node name="pos3" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90.0764, 0, 48.5027)
+
+[node name="pos4" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.4596, 0, 21.8886)
+
+[node name="pos5" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.991, 0, -24.9193)
+
+[node name="pos6" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.6145, 0, 16.5006)
+
+[node name="pos7" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.8602, 0, -5.38796)
+
+[node name="pos8" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.40843, 0, 62.2982)
+
+[node name="pos9" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2571, 0, 81.6405)
+
+[node name="pos10" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.0895, 0, 21.453)
+
+[node name="pos11" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.40843, 0, 62.2982)
+
+[node name="pos12" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.4939, 0, 44.7187)
+
+[node name="pos13" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.4695, 0, 48.5921)
+
+[node name="pos14" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.6409, 0, 62.5962)
+
+[node name="pos15" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.2123, 0, 64.3839)
+
+[node name="pos16" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.2164, 0, 106.098)
+
+[node name="pos17" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.3057, 0, 71.2369)
+
+[node name="pos18" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7158, 0, 61.2881)
+
+[node name="pos19" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.896, 0, 54.8265)
+
+[node name="pos20" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.7166, 0, 60.9804)
+
+[node name="pos21" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.9494, 0, 80.0973)
+
+[node name="pos22" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.8331, 0, 86.3766)
+
+[node name="pos23" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.5068, 0, 86.0975)
+
+[node name="pos24" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.5995, 0, 87.7719)
+
+[node name="pos25" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86.0492, 0, 72.9643)
+
+[node name="pos26" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.654, 0, 106.756)
+
+[node name="pos27" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109.21, 0, 87.2024)
+
+[node name="pos28" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116.424, 0, 54.1699)
+
+[node name="pos29" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.099, 0, 28.8703)
+
+[node name="pos30" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104.828, 0, 6.73309)
+
+[node name="pos31" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.6054, 0, 75.5923)
+
+[node name="pos32" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.6197, 0, 99.0641)
+
+[node name="pos33" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.127, 0, 106.371)
+
+[node name="pos34" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3222, 0, 43.0198)
+
+[node name="pos35" type="Node3D" parent="Gameworld/collects_positions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.6736, 0, 48.804)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Gameworld"]
+transform = Transform3D(6.379, 0, 0, 0, 1, 0, 0, 0, 5.36416, 0, -0.643345, -54.6827)
+navigation_mesh = SubResource("NavigationMesh_bb450")
+
+[node name="Ground" type="StaticBody3D" parent="Gameworld/NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gameworld/NavigationRegion3D/Ground"]
+mesh = SubResource("BoxMesh_1")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_jlsqs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gameworld/NavigationRegion3D/Ground"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="enemy_spawner" type="Node3D" parent="Gameworld" node_paths=PackedStringArray("spawn_locations")]
+script = ExtResource("21_7ekyf")
+enemy_scene = ExtResource("22_dmyc2")
+spawn_locations = [NodePath("pos2"), NodePath("pos3"), NodePath("pos4"), NodePath("pos5"), NodePath("pos6"), NodePath("pos7"), NodePath("pos8"), NodePath("pos9"), NodePath("pos10"), NodePath("pos11"), NodePath("pos12"), NodePath("pos13"), NodePath("pos14"), NodePath("pos15"), NodePath("pos16"), NodePath("pos17"), NodePath("pos18"), NodePath("pos19"), NodePath("pos20"), NodePath("pos21"), NodePath("pos22"), NodePath("pos23"), NodePath("pos24"), NodePath("pos25"), NodePath("pos26"), NodePath("pos27"), NodePath("pos28"), NodePath("pos29"), NodePath("pos30"), NodePath("pos31")]
+respawn_delay = 1.0
+
+[node name="pos2" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.4315, 0, -58.6234)
+
+[node name="pos3" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.9077, 0, -6.3934)
+
+[node name="pos4" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.3404, 0, -62.4315)
+
+[node name="pos5" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.9838, 0, -60.2434)
+
+[node name="pos6" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.7462, 0, -64.5462)
+
+[node name="pos7" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.4612, 0, -49.0638)
+
+[node name="pos8" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.3655, 0, -24.7294)
+
+[node name="pos9" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.4794, 0, -25.776)
+
+[node name="pos10" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.3885, 0, -26.561)
+
+[node name="pos11" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.013, 0, 1.175)
+
+[node name="pos12" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.74575, 0, -34.4108)
+
+[node name="pos13" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144.547, 0, -16.8796)
+
+[node name="pos14" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128.586, 0, 4.57658)
+
+[node name="pos15" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -114.98, 0, -28.9159)
+
+[node name="pos16" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.578, 0, -54.0353)
+
+[node name="pos17" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.951, 0, -70.5199)
+
+[node name="pos18" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.819, 0, -104.274)
+
+[node name="pos19" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106.962, 0, -112.82)
+
+[node name="pos20" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85.9029, 0, -79.8581)
+
+[node name="pos21" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.11, 0, -98.7805)
+
+[node name="pos22" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.0521, 0, -137.541)
+
+[node name="pos23" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.214, 0, -176.301)
+
+[node name="pos24" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.1382, 0, -158.295)
+
+[node name="pos25" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5474, 0, -146.392)
+
+[node name="pos26" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4758, 0, -148.833)
+
+[node name="pos27" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.5022, 0, -125.028)
+
+[node name="pos28" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.4826, 0, -132.047)
+
+[node name="pos29" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.1384, 0, -125.963)
+
+[node name="pos30" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.2762, 0, -95.8032)
+
+[node name="pos31" type="Node3D" parent="Gameworld/enemy_spawner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.7788, 0, -79.1363)
+
+[node name="Player" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25503, 0, -7.30552)
+
+[node name="Camera3D" type="Camera3D" parent="Player" node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.935364, 0.353687, 0, -0.353687, 0.935364, 1, 10, -1)
+script = ExtResource("23_fvfxd")
+target = NodePath("../PlayerHuman")
+distance = 7.0
+
+[node name="PlayerHuman" parent="Player" instance=ExtResource("25_0fjvi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.462179, 0, 1.91163)
+
+[node name="base" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 120)
+
+[node name="start_position" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.255, 0, -7.306)

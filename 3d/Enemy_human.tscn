@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://buq1ja6cdhccf"]
+
+[ext_resource type="Script" uid="uid://cto8lo53a13q2" path="res://3d/enemy_human.gd" id="1_rwgxl"]
+[ext_resource type="PackedScene" uid="uid://pq4i1lh4irqa" path="res://3d/duck/Bullet.tscn" id="2_257q8"]
+[ext_resource type="AudioStream" uid="uid://dktu7q63hk5kf" path="res://audio/footstep.wav" id="2_se8q7"]
+[ext_resource type="PackedScene" uid="uid://r6rs1xeewddd" path="res://3d/UI/HealthBar3D.tscn" id="3_nxe3f"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_f12qs"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nbxm6"]
+radius = 0.906673
+height = 3.03304
+
+[node name="EnemyHuman" type="CharacterBody3D" groups=["enemy"]]
+script = ExtResource("1_rwgxl")
+bullet_scene = ExtResource("2_257q8")
+health_bar_scene = ExtResource("3_nxe3f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_f12qs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.4, 0, 0, 0, 0.9, 0, 0, 0, 0.4, 0, 1.37635, 0.0684569)
+shape = SubResource("CapsuleShape3D_nbxm6")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+visible = false
+stream = ExtResource("2_se8q7")
+max_db = 1.0

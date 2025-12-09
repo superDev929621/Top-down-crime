@@ -1,0 +1,86 @@
+[gd_scene load_steps=4 format=3 uid="uid://nll2b34ptp17"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oau8j"]
+bg_color = Color(0.307, 0.307, 0.307, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlc6u"]
+bg_color = Color(0.664371, 0, 0.057218, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i5g2t"]
+bg_color = Color(6.96933e-05, 0.337551, 0.957074, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="HealthBar" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -25.0
+offset_right = 60.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer"]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_oau8j")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jlc6u")
+step = 1.0
+value = 30.0
+show_percentage = false
+
+[node name="ProgressBar2" type="ProgressBar" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_oau8j")
+theme_override_styles/fill = SubResource("StyleBoxFlat_i5g2t")
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -20.0
+offset_right = 31.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer2"]
+layout_mode = 2
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer2"]
+layout_mode = 2
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1

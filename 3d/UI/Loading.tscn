@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3 uid="uid://cg5pxc2cqs51d"]
+
+[ext_resource type="Script" uid="uid://k5pb3v4f0xee" path="res://3d/UI/loading.gd" id="1_j7ejb"]
+[ext_resource type="FontFile" uid="uid://deaq2kolkyih3" path="res://3d/UI/Xolonium-Bold.ttf" id="1_ujt6k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j7ejb"]
+bg_color = Color(0.281656, 0.624638, 0.914149, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_va6gj"]
+font = ExtResource("1_ujt6k")
+font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2nkmn"]
+bg_color = Color(0.486508, 0.686286, 0.888279, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yg18y"]
+bg_color = Color(0.972549, 0, 0.529412, 0.87451)
+
+[node name="Loading" type="CanvasLayer"]
+script = ExtResource("1_j7ejb")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j7ejb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -27.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Loading..."
+label_settings = SubResource("LabelSettings_va6gj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_2nkmn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yg18y")
+show_percentage = false

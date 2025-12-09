@@ -4,9 +4,9 @@
 [ext_resource type="ArrayMesh" uid="uid://frc37x1w2dfn" path="res://scenes/human/human_mesh.tres" id="2_x0ou1"]
 [ext_resource type="Skin" uid="uid://b8itpq5h5unmt" path="res://scenes/human/human_skin.tres" id="3_vt3q6"]
 [ext_resource type="PackedScene" uid="uid://b1tdc8ubopgdk" path="res://scenes/human/human_animation_player.tscn" id="4_4shk3"]
-[ext_resource type="Material" uid="uid://dfw8075bxplcj" path="res://scenes/human/Negro.material" id="4_x0ou1"]
-[ext_resource type="Material" uid="uid://c2p5u3rv7iiqh" path="res://scenes/human/Blanco.material" id="5_vt3q6"]
-[ext_resource type="Material" uid="uid://b2gkyii7m7520" path="res://scenes/human/Azul.material" id="6_4shk3"]
+[ext_resource type="Material" uid="uid://dfw8075bxplcj" path="res://scenes/human/black.material" id="4_x0ou1"]
+[ext_resource type="Material" uid="uid://c2p5u3rv7iiqh" path="res://scenes/human/white.material" id="5_vt3q6"]
+[ext_resource type="Material" uid="uid://b2gkyii7m7520" path="res://scenes/human/blue.material" id="6_4shk3"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4shk3"]
 animation = &"fight_idle"

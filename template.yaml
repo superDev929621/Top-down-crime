@@ -1,17 +1,19 @@
 kind: GameTemplate
 engine: Godot@~4.4
 info:
-  name: Third Person Action Brawler
-  version: 0.0.5
-  description: Third Person Action Brawler basic template.
+  name: GTA Like Game
+  version: 0.0.15
+  description: "A basic 3D third-person action crime game template with dynamic urban environments, vehicular gameplay, combat systems, and mission-based progression"
   authors:
-    - name: Jabali AI
-      url: https://jabali.ai
+    - name: "Jaabaali"
+      url: "https://github.com/Jaabaali/gta-godot-template"
 tags:
-  - 3D
-  - third person
   - game
   - Godot
-
+  - action
+  - crime
+  - third-person
+  - open-world
+  - 3d
 schemas: {}
 inputs: {}

@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://cltdw6dyymbho"]
+
+[ext_resource type="Script" uid="uid://cdy1upbspbars" path="res://scripts/npc.gd" id="1_1npc"]
+[ext_resource type="Script" uid="uid://3rrucdskwya8" path="res://scripts/Health.gd" id="2_2health"]
+[ext_resource type="PackedScene" uid="uid://06qcqrgc46tu" path="res://scenes/human/human.tscn" id="3_3human"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 2.0
+
+[node name="NPC" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_1npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Human" parent="." instance=ExtResource("3_3human")]
+
+[node name="AttackArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea"]
+shape = SubResource("SphereShape3D_1")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_2health")
+max_health = 50.0
+current_health = 50.0

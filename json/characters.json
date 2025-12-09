@@ -1,0 +1,62 @@
+{
+  "player": [
+	{
+	  "resource": "white_woman_shorts",
+	  "target_name": "red and blue",
+	  "colors": {
+		"top": "#2D65A6", "bottom": "#A7DAFF", "shoes": "#F7EADA", "skin": "#FFAC00", "hair": "#333333"
+	  },
+	  "weapon": "ak-47"
+	},
+	{
+	  "resource": "man_young_shorts_tats",
+	  "target_name": "red and blue",
+	  "colors": {
+		"top": "#3FA3E6", "bottom": "#2C3277", "shoes": "#E8E8F7", "skin": "#F7EADA", "hair": "#C9B584"
+	  },
+	  "weapon": "ak-47"
+	}
+  ],
+  "enemy": [
+	{
+	  "resource": "black_man_hoodie",
+	  "target_name": "red and blue",
+	  "colors": {
+		"top": "#8A65C9", "bottom": "#E4D3FA", "shoes": "#C9B584", "skin": "#F7EADA", "hair": "#F7EADA"
+	  },
+	  "weapon": "ak-47"
+	},
+	{
+	  "resource": "alien_queen",
+	  "target_name": "red and blue",
+	  "colors": {
+		"top": "#FF0000", "bottom": "#800080", "shoes": "#C9B584", "skin": "#C9B584", "hair": "#C9B584"
+	  },
+	  "weapon": "ak-47"
+	},
+	{
+	  "resource": "cartoon_wwe_wrestler",
+	  "target_name": "red and blue",
+	  "colors": {
+		"top": "#FF0000", "bottom": "#00FF00", "shoes": "#C9B584", "skin": "#C9B584", "hair": "#C9B584"
+	  },
+	  "weapon": "ak-47"
+	},
+	{
+	  "resource": "white_woman_shorts",
+	  "target_name": "red and blue",
+	  "colors": {
+		"top": "#2D65A6", "bottom": "#A7DAFF", "shoes": "#F7EADA", "skin": "#FFAC00", "hair": "#333333"
+	  },
+	  "weapon": "ak-47"
+	},
+	{
+	  "resource": "man_young_shorts_tats",
+	  "target_name": "red and blue",
+	  "colors": {
+		"top": "#3FA3E6", "bottom": "#2C3277", "shoes": "#E8E8F7", "skin": "#F7EADA", "hair": "#C9B584"
+	  },
+	  "weapon": "ak-47"
+	}
+  ],
+}

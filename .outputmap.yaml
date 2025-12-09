@@ -1,23 +1,23 @@
 kind: output-map
-template: third-person-action-brawler@0.0.5
+template: gta-like-game@0.0.15
 files:
-  .gitignore:
-    hash:
-      algorithm: sha256
-      value: 01de132f3e798b75bd19e3a9a50fd54cee5a87074c6e25686aa41d9872f6d8c3
-    template: .gitignore
-    kind: file
   .tmplignore:
     hash:
       algorithm: sha256
-      value: e369c41e5eb0eb649f68e7f18972bfc3e7ae018d847a131766b1ce0504e8f25a
+      value: 5f573d8757e2d773c0dac3c5ed57298a1bdb464c9900775fe48b9350003eaa52
     template: .tmplignore
     kind: file
   README.md:
     hash:
       algorithm: sha256
-      value: 00ad3b10a5c56e1f57c4b195c7b6413b21216e325c1ca50ce918b32887eeca0b
+      value: 8f81bfbb06b9012cb4f947e0fd44e15ac823657221eb3256a3dcc5dc69fc8a44
     template: README.md
+    kind: file
+  default_bus_layout.tres:
+    hash:
+      algorithm: sha256
+      value: 875a6c4d663c67bf1c17dcf354e26d13988a51b9e19a63e9ac1191593a46f190
+    template: default_bus_layout.tres
     kind: file
   export_page.html:
     hash:
@@ -34,28 +34,268 @@ files:
   icon.png:
     hash:
       algorithm: sha256
-      value: 622d1ee1e9e3e2c6567fcc7e41c5227aa419fce20fc216738a972d04c8622974
+      value: ca88e01a4776c504752b7c3c7063abd9cb2ad2d25e71b5fc359004e635c39585
     template: icon.download
     kind: download
-    source: template://icon.png
+    source: https://assets.production.jabali.ai/cc61854b-b9f8-42ea-8415-4f6ed4b50607/163cfadd-f18d-4b9d-a834-2f692a8ef0ba
   poster.png:
     hash:
       algorithm: sha256
-      value: 198608c5e39d6ea5476bbeef2a03314e1bce1d505a123d8bb5f7465603a800ea
+      value: f3a4be1f222e43f326255d94bc7c01df50e517e8679ee5fc9444fb5fd035eac2
     template: poster.download
     kind: download
-    source: template://poster.png
+    source: https://assets.production.jabali.ai/cc61854b-b9f8-42ea-8415-4f6ed4b50607/8c48d615-6dd7-404b-8ad1-d93a2f288bf7
   project.godot:
     hash:
       algorithm: sha256
-      value: 94072bce12c128887e9476f6356a0146c1662a701a307ddcfc3c580ae6abf8f8
+      value: 97623b448f0f0f125765b2670993855a8221c094ccc188c847b7b0648c439d52
     template: project.godot
     kind: file
   template.yaml:
     hash:
       algorithm: sha256
-      value: 49862f86a5dae67e35c1f8a5ecaafd1506fd032a1bb9f7e908d3382f9f1a9d81
+      value: 339ae33802576520b51f6a881ba139cdd67c028fd8fce70ee02d08d74ea129f9
     template: template.yaml
+    kind: file
+  addons/common_functions/common_functions.gd:
+    hash:
+      algorithm: sha256
+      value: 125468f20a1a656dc6b53e53f128e9cc4f0467a6f6a53a0392e5243c2ea20257
+    template: addons/common_functions/common_functions.gd
+    kind: file
+  addons/common_functions/common_functions.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 49e497998ea48ea258deea5dd0f717ee3786108dd8997582a81683356d6654a9
+    template: addons/common_functions/common_functions.gd.uid
+    kind: file
+  addons/virtual_joystick/plugin.cfg:
+    hash:
+      algorithm: sha256
+      value: 135d756cb9fa8089abd5de1987fdf793c0f9338aa447f3071da1d27f9de1b6e9
+    template: addons/virtual_joystick/plugin.cfg
+    kind: file
+  addons/virtual_joystick/virtual_joystick.gd:
+    hash:
+      algorithm: sha256
+      value: ef9e377cee28352bf5b9800b15de270970cf9a656d14a572f0ed1de7fed91671
+    template: addons/virtual_joystick/virtual_joystick.gd
+    kind: file
+  addons/virtual_joystick/virtual_joystick.gd.uid:
+    hash:
+      algorithm: sha256
+      value: e298b3a02e538f6e9f85e7bd26338ac67b0dfe092c1ff101806d19803b01aa3a
+    template: addons/virtual_joystick/virtual_joystick.gd.uid
+    kind: file
+  addons/virtual_joystick/virtual_joystick_icon.png:
+    hash:
+      algorithm: sha256
+      value: 44586ff3b33ea661d07a33c60c4b0621c696eafadae352f4a4ccf651e8493281
+    template: addons/virtual_joystick/virtual_joystick_icon.png
+    kind: file
+  addons/virtual_joystick/virtual_joystick_instantiator.gd:
+    hash:
+      algorithm: sha256
+      value: caf2552c78f75bbb6bdd6b78d2f11d21458121ba84610cc821a95f7405f21525
+    template: addons/virtual_joystick/virtual_joystick_instantiator.gd
+    kind: file
+  addons/virtual_joystick/virtual_joystick_instantiator.gd.uid:
+    hash:
+      algorithm: sha256
+      value: c40f29e6134e08570e4c5a37369edba61a29a4fdfe130f48b3b9ecf92544f8e7
+    template: addons/virtual_joystick/virtual_joystick_instantiator.gd.uid
+    kind: file
+  addons/virtual_joystick/virtual_joystick_plugin.gd:
+    hash:
+      algorithm: sha256
+      value: 39fb0823292ea4bb78af7210d3609403c7faa2ce660c6b0efc883ec3c9cf22e9
+    template: addons/virtual_joystick/virtual_joystick_plugin.gd
+    kind: file
+  addons/virtual_joystick/virtual_joystick_plugin.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 6fec93649198ca630313c15dc5e8ea95f1b89b6501243cc3966117f8f0ea1238
+    template: addons/virtual_joystick/virtual_joystick_plugin.gd.uid
+    kind: file
+  addons/virtual_joystick/virtual_joystick_scene.tscn:
+    hash:
+      algorithm: sha256
+      value: ad41c7278ac51fd6f08c7df299bf02b28dfde79a4c5f5a8a4a7adec35926a81c
+    template: addons/virtual_joystick/virtual_joystick_scene.tscn
+    kind: file
+  addons/virtual_joystick/previews/CoverPreview.svg:
+    hash:
+      algorithm: sha256
+      value: 0f9b9c7f316c84024da951c101fab4877055bcf8627eac3cbd5148a831635502
+    template: addons/virtual_joystick/previews/CoverPreview.svg
+    kind: file
+  addons/virtual_joystick/previews/Logo.svg:
+    hash:
+      algorithm: sha256
+      value: 28fed4cb02780a365ca35445cf5c797b2f50823f2341344e4a065039d29aea1b
+    template: addons/virtual_joystick/previews/Logo.svg
+    kind: file
+  addons/virtual_joystick/previews/ShowcasePreview.png:
+    hash:
+      algorithm: sha256
+      value: 5e456c072e4a96e6e82c83c5f2c07a578d1200fd0308b775fbac817861f8c7d2
+    template: addons/virtual_joystick/previews/ShowcasePreview.png
+    kind: file
+  addons/virtual_joystick/previews/joystick_icon.png:
+    hash:
+      algorithm: sha256
+      value: 44586ff3b33ea661d07a33c60c4b0621c696eafadae352f4a4ccf651e8493281
+    template: addons/virtual_joystick/previews/joystick_icon.png
+    kind: file
+  addons/virtual_joystick/test/player.gd:
+    hash:
+      algorithm: sha256
+      value: 57f0bbe1117996ab8095eaefb92353d137be7eabb5a00586f47836adc0f42c93
+    template: addons/virtual_joystick/test/player.gd
+    kind: file
+  addons/virtual_joystick/test/player.gd.uid:
+    hash:
+      algorithm: sha256
+      value: a23900fd8aff7caf93cc75186d306adf0e3ac1d218476e803cae29a4cecca95e
+    template: addons/virtual_joystick/test/player.gd.uid
+    kind: file
+  addons/virtual_joystick/test/test.tscn:
+    hash:
+      algorithm: sha256
+      value: f8b890debf4c09eec379ec3e04b7b13b94bb828206085fed32d696c1c876b3bc
+    template: addons/virtual_joystick/test/test.tscn
+    kind: file
+  addons/virtual_joystick/textures/joystick_base_outline.png:
+    hash:
+      algorithm: sha256
+      value: b308196e94e22c189e618252871d9e3d8a88c18ceeb12116d8997498ce353392
+    template: addons/virtual_joystick/textures/joystick_base_outline.png
+    kind: file
+  addons/virtual_joystick/textures/joystick_tip.png:
+    hash:
+      algorithm: sha256
+      value: 8f458139b5acc855e2c63aa9e2d9df309761d77866e08885518aa4d8236df225
+    template: addons/virtual_joystick/textures/joystick_tip.png
+    kind: file
+  addons/virtual_joystick/textures/joystick_tip_arrows.png:
+    hash:
+      algorithm: sha256
+      value: 432cf700e57f6ef1f0127db088f7fc0da63fe1781bce44112c0021ef51ac7b83
+    template: addons/virtual_joystick/textures/joystick_tip_arrows.png
+    kind: file
+  audio/bg_music.mp3:
+    hash:
+      algorithm: sha256
+      value: 3d5b323b217da073a7844ce0f25354f66a45aac012af532bcc5c27ad7c4e4872
+    template: audio/bg_music.download
+    kind: download
+    source: https://assets.production.jabali.ai/shared/music/action_edm_anger_1.mp3
+  audio/car_engine.wav:
+    hash:
+      algorithm: sha256
+      value: 73314211bcc2085f18ece0ab3f406c20713c2bbc1507b1c920e5d43cd2472fb6
+    template: audio/car_engine.download
+    kind: download
+    source: template://audio/car_engine.wav
+  audio/car_hit.wav:
+    hash:
+      algorithm: sha256
+      value: 19d4448b9719ea521bce492774c4128c6cab292e49ea3a414fb3092161bcd54b
+    template: audio/car_hit.download
+    kind: download
+    source: template://audio/car_hit.wav
+  audio/footstep.wav:
+    hash:
+      algorithm: sha256
+      value: b9ba1fd8d762724d2d976806960e5ad7d24f3693dcd46baceff3f12f018e4587
+    template: audio/footstep.download
+    kind: download
+    source: template://audio/footstep.wav
+  audio/punch.wav:
+    hash:
+      algorithm: sha256
+      value: 80378500aa10ae57f6087624baa97ef6105894a5c16b14f927c39fac1bd82e1b
+    template: audio/punch.download
+    kind: download
+    source: template://audio/punch.wav
+  audio/shoot.wav:
+    hash:
+      algorithm: sha256
+      value: de8416c1fa44bfb111c36a5523968a089f433fd7680445a41b363915f8cfe92b
+    template: audio/shoot.download
+    kind: download
+    source: template://audio/shoot.wav
+  map_decorations/trees/tree1.tscn:
+    hash:
+      algorithm: sha256
+      value: 797afa8197a8398d386028b2e10c8c2b74ae5ce1a0e6b7992b67449244091743
+    template: map_decorations/trees/tree1.tscn
+    kind: file
+  map_decorations/trees/tree1_0.png:
+    hash:
+      algorithm: sha256
+      value: 759334c1aff48828be7a5b2c7360c7affd51d41036240515606e7e9e18a637c0
+    template: map_decorations/trees/tree1_0.png
+    kind: file
+  map_decorations/trees/tree1_1.png:
+    hash:
+      algorithm: sha256
+      value: 08e02ff38b3c13974f176933faebe92b6ba6dff4162593c123ad026c94da264a
+    template: map_decorations/trees/tree1_1.png
+    kind: file
+  map_decorations/trees/tree2.tscn:
+    hash:
+      algorithm: sha256
+      value: fad9214252e1e93961fedd29c8576c0bbc7806a7c53ccadf51cbcf45e4f99afe
+    template: map_decorations/trees/tree2.tscn
+    kind: file
+  map_decorations/trees/tree2_0.png:
+    hash:
+      algorithm: sha256
+      value: 716a91b161a19e7f9e61e45844e90a323c3be5f00787c31dceb7e1b39ea89635
+    template: map_decorations/trees/tree2_0.png
+    kind: file
+  map_decorations/trees/tree2_1.png:
+    hash:
+      algorithm: sha256
+      value: b7649ae5fb5340fdb2bef2f84aebb120c721c0d4675b99fc8ce85253e3fce5cf
+    template: map_decorations/trees/tree2_1.png
+    kind: file
+  map_decorations/trees/tree2_2.png:
+    hash:
+      algorithm: sha256
+      value: e8be9ab6d02f806e78310e80f3fcc02039928a083d5b78639cd29ce768af6607
+    template: map_decorations/trees/tree2_2.png
+    kind: file
+  materials/building_material_1.tres:
+    hash:
+      algorithm: sha256
+      value: 475bd269c9b8cff0b130ece7d88794576a5720b532eef8eee1edb6d990c41075
+    template: materials/building_material_1.tres
+    kind: file
+  materials/building_material_2.tres:
+    hash:
+      algorithm: sha256
+      value: d060792b0859464c71ed0d357517ec85aa9785820522698430c4b4d76c5642d0
+    template: materials/building_material_2.tres
+    kind: file
+  materials/building_material_3.tres:
+    hash:
+      algorithm: sha256
+      value: 7a7d668f9fb6b7ce10a821ae0341167951202516247b79e463c83227fce75535
+    template: materials/building_material_3.tres
+    kind: file
+  materials/building_material_4.tres:
+    hash:
+      algorithm: sha256
+      value: be8152ee10bcd50554a838e068147383a7788d43d805d3807a8bb7d0157f3ced
+    template: materials/building_material_4.tres
+    kind: file
+  materials/ground_material.tres:
+    hash:
+      algorithm: sha256
+      value: 34af3fdaadf3230bb84538fd4f629fdde9b1a67e38fab7555230b26394254eb2
+    template: materials/ground_material.tres
     kind: file
   scenes/Bullet.tscn:
     hash:
@@ -63,16 +303,10 @@ files:
       value: be9e22e2aa334b838c01b2c3c42ed64b096b546c1ccd988bf80cf42c42bbbf68
     template: scenes/Bullet.tscn
     kind: file
-  scenes/Enemy.tscn:
-    hash:
-      algorithm: sha256
-      value: 0666b98b634dd8d75edf1b49b268164771e42cc67a8fa7d893919c36b3cb9e7a
-    template: scenes/Enemy.tscn
-    kind: file
   scenes/Main.tscn:
     hash:
       algorithm: sha256
-      value: 30f5933cb5d0e5b62ac8bad552ddbb7a2e545aedf26a181b3d43f5f5c67ec44c
+      value: 641d236b8ae2117c1b263db7b6be97b379f9380a6a591856f653a98d1613fe8e
     template: scenes/Main.tscn
     kind: file
   scenes/Player.tscn:
@@ -81,34 +315,172 @@ files:
       value: 5d6784ac0da3ffcf9d94bdca89c451628a1fb7bbff1bd6810a51ef50adc8c4a4
     template: scenes/Player.tscn
     kind: file
+  scenes/SoundManager.tscn:
+    hash:
+      algorithm: sha256
+      value: 267155e7df73c7608c24263b7b8668326c0fcc35344662008703bf0ae2902119
+    template: scenes/SoundManager.tscn
+    kind: file
   scenes/UI.tscn:
     hash:
       algorithm: sha256
-      value: efda3109aaaa0405d2a76bc3002cf515607d943f594ec143b0a9611d02ced98f
+      value: 9981f1b361bb1831c866d1e557ebad02081f2da19c2f7be0b4f0c137c9632505
     template: scenes/UI.tscn
     kind: file
-  scenes/human/Azul.material:
+  scenes/npc.tscn:
     hash:
       algorithm: sha256
-      value: f407f10a88320ffc6ba5f47d99481ccbefb274bc04d7ca4b4cf2243ccc21aba7
-    template: scenes/human/Azul.material
+      value: 80a39d4d8ad0f2366ceea8d1851a1afaf875274f93703a768fae68a37912019d
+    template: scenes/npc.tscn
     kind: file
-  scenes/human/Blanco.material:
+  scenes/quests.tscn:
     hash:
       algorithm: sha256
-      value: c386776127ddc773dabefb8d3553b231961c30f3ba893b8b09cdc528d2e9f2cd
-    template: scenes/human/Blanco.material
+      value: 4d98e0eb46de32a5ee1a6dc1552fc41b53ab0a728c2a219dcd7bab7a207c313f
+    template: scenes/quests.tscn
     kind: file
-  scenes/human/Negro.material:
+  scenes/cars/car.gd:
+    hash:
+      algorithm: sha256
+      value: 4fb3967bcdd4271c19c8d7f9b0f8bc7473e2a1a622fd5d10927067422a5ffedc
+    template: scenes/cars/car.gd
+    kind: file
+  scenes/cars/car.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 3f16371c32c54f899d3ae59d21ffd477acb433337e8339fd7346501a03a0cb61
+    template: scenes/cars/car.gd.uid
+    kind: file
+  scenes/cars/car_sedan.tscn:
+    hash:
+      algorithm: sha256
+      value: 9143643b952f3014e445b6208d9bda5137209c07853ca1adf3521fec77cab61b
+    template: scenes/cars/car_sedan.tscn
+    kind: file
+  scenes/cars/car_sports.tscn:
+    hash:
+      algorithm: sha256
+      value: 701bb4b6fdd1e8df1e0753f89986a8fd5f98e9a5f751f78577f9e9372a11c912
+    template: scenes/cars/car_sports.tscn
+    kind: file
+  scenes/cars/car_truck.tscn:
+    hash:
+      algorithm: sha256
+      value: ab25f82b810765de9481a5e50b93faa30cf624251e52eff2f76320eaecd1555a
+    template: scenes/cars/car_truck.tscn
+    kind: file
+  scenes/cars/Doge/Wheel_RIMMUSCLE_01_DIF.png:
+    hash:
+      algorithm: sha256
+      value: 41a10e0de2520379079df5a3d4b95f9dc91f31b508c0d720c8c1d1376f5eea5d
+    template: scenes/cars/Doge/Wheel_RIMMUSCLE_01_DIF.png
+    kind: file
+  scenes/cars/Doge/Wheel_RIMMUSCLE_01_MET-RIMMUSCLE_01_ROUGH.png:
+    hash:
+      algorithm: sha256
+      value: 5d6962b441d93a32463c022a68f1e23a4be409c37367f30c2381bbb16682c389
+    template: scenes/cars/Doge/Wheel_RIMMUSCLE_01_MET-RIMMUSCLE_01_ROUGH.png
+    kind: file
+  scenes/cars/Doge/Wheel_RIMMUSCLE_01_NRM.png:
+    hash:
+      algorithm: sha256
+      value: 5464abfb2fad50f21a7fdb7a386d3f2a082b448a0dc3ccb21f53a328125d0f25
+    template: scenes/cars/Doge/Wheel_RIMMUSCLE_01_NRM.png
+    kind: file
+  scenes/cars/Doge/car_paint.material:
+    hash:
+      algorithm: sha256
+      value: 38f1f5da7c8b63f697d4d92e174d370fc06bdf0336bdc88d795ec640250859b7
+    template: scenes/cars/Doge/car_paint.material
+    kind: file
+  scenes/cars/Doge/doge-body_GEN4DR_INTERIOR_dif.png:
+    hash:
+      algorithm: sha256
+      value: 4a48dd5ffcc4609b93c0a0ff6461d830c60625550e9228036281068d36e1f07f
+    template: scenes/cars/Doge/doge-body_GEN4DR_INTERIOR_dif.png
+    kind: file
+  scenes/cars/Doge/doge-body_GENERIC_BADGES_DIF.png:
+    hash:
+      algorithm: sha256
+      value: 0b5c5fc772b52fbd6649b2952b615009236fd5c43cd81a37001670da8c4a3c0f
+    template: scenes/cars/Doge/doge-body_GENERIC_BADGES_DIF.png
+    kind: file
+  scenes/cars/Doge/doge-body_Numberplates_dif.png:
+    hash:
+      algorithm: sha256
+      value: 81ac39017157af116dff544d34e9ebbf926e3908c2f135c48787311022a4bb48
+    template: scenes/cars/Doge/doge-body_Numberplates_dif.png
+    kind: file
+  scenes/cars/Doge/doge-body_Riverside88_lights_dif.png:
+    hash:
+      algorithm: sha256
+      value: 4767134dd908154ba99f52cd6c0bb0fd3a0a6ae1a903b57824b7e63f232fd82d
+    template: scenes/cars/Doge/doge-body_Riverside88_lights_dif.png
+    kind: file
+  scenes/cars/Doge/doge-body_UCB_BOTTOM_DIF.png:
+    hash:
+      algorithm: sha256
+      value: 7dd02da5397d62af7178444566df56b526596d7f880ed3b429fdc3e7f170b5d6
+    template: scenes/cars/Doge/doge-body_UCB_BOTTOM_DIF.png
+    kind: file
+  scenes/cars/Doge/doge-body_UCB_BOTTOM_nrm.png:
+    hash:
+      algorithm: sha256
+      value: 6fc86edb6cda0caebd3e62e9c54ff31df6aea7e12a42f75bc4dc9c44cdfa8a65
+    template: scenes/cars/Doge/doge-body_UCB_BOTTOM_nrm.png
+    kind: file
+  scenes/cars/Doge/doge-body_UCB_GLASS_CLEAN_dif.png:
+    hash:
+      algorithm: sha256
+      value: 59853580b8162d35c7cb1803965713edc814580e8f57ba0730a80384c3aee073
+    template: scenes/cars/Doge/doge-body_UCB_GLASS_CLEAN_dif.png
+    kind: file
+  scenes/cars/Doge/doge_body.gd:
+    hash:
+      algorithm: sha256
+      value: 276c4ab4a4023d3e3b53a861109f4880f32cb272d35cda720acd34c8bcda42ca
+    template: scenes/cars/Doge/doge_body.gd
+    kind: file
+  scenes/cars/Doge/doge_body.gd.uid:
+    hash:
+      algorithm: sha256
+      value: ad9ec3971584346afa0226b07211a4b4227cf0120b4d2870f441b3b2fca22924
+    template: scenes/cars/Doge/doge_body.gd.uid
+    kind: file
+  scenes/cars/Doge/doge_body.tscn:
+    hash:
+      algorithm: sha256
+      value: eccbef780b3b848a0dc07e7c74eda016d9b8626407e2f0df2c64939007acb3f8
+    template: scenes/cars/Doge/doge_body.tscn
+    kind: file
+  scenes/cars/Doge/tint_windows.material:
+    hash:
+      algorithm: sha256
+      value: dc45ff7c3764db46a86ef0720d3b81c2202910e70c6729abe0020709a1b42cae
+    template: scenes/cars/Doge/tint_windows.material
+    kind: file
+  scenes/cars/Doge/wheel.tscn:
+    hash:
+      algorithm: sha256
+      value: 4d6c98ad0c9e78e44de82e478d90357042a3d73c9ad72612d57f0e171709a89c
+    template: scenes/cars/Doge/wheel.tscn
+    kind: file
+  scenes/human/black.material:
     hash:
       algorithm: sha256
       value: e66fe951b47b2c9f8a6b903236fa49d0719ebabb6a1bad4b1fe18e018bf65113
-    template: scenes/human/Negro.material
+    template: scenes/human/black.material
+    kind: file
+  scenes/human/blue.material:
+    hash:
+      algorithm: sha256
+      value: f407f10a88320ffc6ba5f47d99481ccbefb274bc04d7ca4b4cf2243ccc21aba7
+    template: scenes/human/blue.material
     kind: file
   scenes/human/human.gd:
     hash:
       algorithm: sha256
-      value: 4725771b158df16efc129ccb51caf287846f6276c139e2e7bc06b62a53c35141
+      value: d6fffe0bad1c368df5d8d825901b9d87b02f6b553c40f4c185bae5edee668c06
     template: scenes/human/human.gd
     kind: file
   scenes/human/human.gd.uid:
@@ -120,7 +492,7 @@ files:
   scenes/human/human.tscn:
     hash:
       algorithm: sha256
-      value: 1fc37fd0a99cb7bca82bf969874c1f64297e5a594249a163383eb34c05745b7b
+      value: 8cbf2ac74fa498e544ef434d91bc971edc0966e08b0778114d03932a9b8d3724
     template: scenes/human/human.tscn
     kind: file
   scenes/human/human_animation_player.tscn:
@@ -141,10 +513,16 @@ files:
       value: 37f608c0e805617ebf030f217fc01d7e9f010d5eb7706df8f311adf3f81c2ca7
     template: scenes/human/human_skin.tres
     kind: file
+  scenes/human/white.material:
+    hash:
+      algorithm: sha256
+      value: c386776127ddc773dabefb8d3553b231961c30f3ba893b8b09cdc528d2e9f2cd
+    template: scenes/human/white.material
+    kind: file
   scripts/Bullet.gd:
     hash:
       algorithm: sha256
-      value: 4cdd836ed62bab7e8d1227594f5fef2bd66664431521b173161c52e6f71e5fee
+      value: d85b2d4ac98b006fb2115afefbd39644e49ca776906e89a49e85e55316407d6b
     template: scripts/Bullet.gd
     kind: file
   scripts/Bullet.gd.uid:
@@ -153,29 +531,17 @@ files:
       value: d74ccf1f65c60574dea4ec3d3e801525b192130434b2650ac509332cc9e1ed30
     template: scripts/Bullet.gd.uid
     kind: file
-  scripts/Enemy.gd:
+  scripts/CarSpawner.gd:
     hash:
       algorithm: sha256
-      value: de8b0fdd6fda87887ed1beda55d18cecb52b649ed2d1b41bb04ae4b5f3052338
-    template: scripts/Enemy.gd
+      value: f3daf5fc46fdb51270e0419edb79c2470c7404d30a4d11824ba6dc687799c5a1
+    template: scripts/CarSpawner.gd
     kind: file
-  scripts/Enemy.gd.uid:
+  scripts/CarSpawner.gd.uid:
     hash:
       algorithm: sha256
-      value: b4b50d4390fd9deb8d7abbe0ae8c391ae4cdca739ece3552caa106372f77d610
-    template: scripts/Enemy.gd.uid
-    kind: file
-  scripts/EnemySpawner.gd:
-    hash:
-      algorithm: sha256
-      value: 7009f068cc4c55d8d32bc43cd5f2a76afeadc336a442b68022542d18082a2190
-    template: scripts/EnemySpawner.gd
-    kind: file
-  scripts/EnemySpawner.gd.uid:
-    hash:
-      algorithm: sha256
-      value: 6c4992d359ea5da00e3767c3c218e867b2370de6b2ee0e6b84e3d7a9f30a66bc
-    template: scripts/EnemySpawner.gd.uid
+      value: df6f9131cf6613fd5b5f9000054697e130ef46857b9d2f5b3b7a1ad03f63ab62
+    template: scripts/CarSpawner.gd.uid
     kind: file
   scripts/Health.gd:
     hash:
@@ -189,10 +555,34 @@ files:
       value: 744de532b5a8665a17c7bf26fd61f6579f0ac9e8d7f19f0db123daa94031089d
     template: scripts/Health.gd.uid
     kind: file
+  scripts/Main.gd:
+    hash:
+      algorithm: sha256
+      value: b8947b57872c032c303ebc595a573ac7db155feeb78c583a711e8edd1c60b0fd
+    template: scripts/Main.gd
+    kind: file
+  scripts/Main.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 48d91908423e8a5a2a9289d768de2d949efdaa7f925c2441a39e1a7cf29034b8
+    template: scripts/Main.gd.uid
+    kind: file
+  scripts/NPCSpawner.gd:
+    hash:
+      algorithm: sha256
+      value: 97d61d9e2a96c343db77ce43b5427e1f374aa0c2eb54d001665dbe66a060745a
+    template: scripts/NPCSpawner.gd
+    kind: file
+  scripts/NPCSpawner.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 6be74bb6222dc33192ad4b522bb5e13064a49f54ba5b94637a5bc186b93049fa
+    template: scripts/NPCSpawner.gd.uid
+    kind: file
   scripts/Player.gd:
     hash:
       algorithm: sha256
-      value: daa0d1998aa163b621789e5280ae1e3fd978e17bb883710ad24cdac83f16d155
+      value: 2e50097432a843a0ca95d550a9f1d3b21c05d68ecc2c79fa061e40d793b2dc59
     template: scripts/Player.gd
     kind: file
   scripts/Player.gd.uid:
@@ -201,10 +591,46 @@ files:
       value: 6063a7880ef7dd9813d34b185f029207fe2ce7646a7995fd5ce7f733d76cd8fa
     template: scripts/Player.gd.uid
     kind: file
+  scripts/SoundManager.gd:
+    hash:
+      algorithm: sha256
+      value: 8f6c9cbd572d98fef264ad28c286833ca50025f05b5381e1e59af8ca94a8a474
+    template: scripts/SoundManager.gd
+    kind: file
+  scripts/SoundManager.gd.uid:
+    hash:
+      algorithm: sha256
+      value: a4ba080ecd633041b240ec86c526b88fecc1fcea1ad8a1721fa0c8c7ae33d092
+    template: scripts/SoundManager.gd.uid
+    kind: file
+  scripts/npc.gd:
+    hash:
+      algorithm: sha256
+      value: c5a701315aedee0535b5bec90dec9adf421b3adc1bc3028c84b0a7e756673ffa
+    template: scripts/npc.gd
+    kind: file
+  scripts/npc.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 77df5522fefbee4484b9184943210453a65f3730abc2244265343234a8686fb8
+    template: scripts/npc.gd.uid
+    kind: file
+  scripts/save_data.gd:
+    hash:
+      algorithm: sha256
+      value: 8dad5063f0d7734cccb1275b72eabbb588e8aa5eb6a61215e9e3a40455933f3f
+    template: scripts/save_data.gd
+    kind: file
+  scripts/save_data.gd.uid:
+    hash:
+      algorithm: sha256
+      value: fadf4b5a4871b0ced36f50defcd60f79d535fdc5397e1842ca5624190defa363
+    template: scripts/save_data.gd.uid
+    kind: file
   scripts/ui/HUD.gd:
     hash:
       algorithm: sha256
-      value: 689fd4ffb7e1116573590954cdb08180e5639168b7c123be8c34104b44f6f58b
+      value: 4062835b6dde85ccde0f8b3dbb9a6933351599e0f709bd4f32bfaf2eb4fb2e76
     template: scripts/ui/HUD.gd
     kind: file
   scripts/ui/HUD.gd.uid:
@@ -216,7 +642,7 @@ files:
   scripts/ui/PauseMenu.gd:
     hash:
       algorithm: sha256
-      value: 96fd709d0b4fbcc1a9473d90be74ed244f4c3c357b445c9052317983f402b380
+      value: c63dd604a38d18b044e2040a7893d946d42b0c6796a5a59eb43e554eb2db05c9
     template: scripts/ui/PauseMenu.gd
     kind: file
   scripts/ui/PauseMenu.gd.uid:
@@ -225,3 +651,87 @@ files:
       value: 7c03ba5e8db5f4dc9b98be08aeac559edca8680bb3507e57ad9a95b9bf7b50de
     template: scripts/ui/PauseMenu.gd.uid
     kind: file
+  scripts/ui/quests.gd:
+    hash:
+      algorithm: sha256
+      value: e07ad42e6e192516e43a55170c64a199579a259ed6cf23183d7ca204a2a6dcea
+    template: scripts/ui/quests.gd
+    kind: file
+  scripts/ui/quests.gd.uid:
+    hash:
+      algorithm: sha256
+      value: 8a8a21700564dabbccc5a3e9ba1486596991c337730e19ff5abfbc69b6676e31
+    template: scripts/ui/quests.gd.uid
+    kind: file
+  textures/building_texture_1.png:
+    hash:
+      algorithm: sha256
+      value: 85f2841e5a9f60f89c2a225a58247cb5e34e4ca0af44761a19bacdb110e54d8b
+    template: textures/building_texture_1.download
+    kind: download
+    source: https://assets.production.jabali.ai/cc61854b-b9f8-42ea-8415-4f6ed4b50607/2e2df868-4a2c-4e8c-abc8-8ab77e7fee1b
+  textures/building_texture_2.png:
+    hash:
+      algorithm: sha256
+      value: df6d58dd2165a71f057595639c203309d1d0f77454c37de11ceffd6b0cd8f9db
+    template: textures/building_texture_2.download
+    kind: download
+    source: https://assets.production.jabali.ai/cc61854b-b9f8-42ea-8415-4f6ed4b50607/21d16fd9-820c-456e-ab5e-febd2884a421
+  textures/building_texture_3.png:
+    hash:
+      algorithm: sha256
+      value: cb1a6a7b4b6ec769e7f1a37d7dbb1da3fe50fa734aac57f11ece3a8b25b075cd
+    template: textures/building_texture_3.download
+    kind: download
+    source: https://assets.production.jabali.ai/cc61854b-b9f8-42ea-8415-4f6ed4b50607/b18acaf4-c47d-442d-8680-7d0d1b2c5f63
+  textures/building_texture_4.png:
+    hash:
+      algorithm: sha256
+      value: 673477405c2370c7eb10b08811fdc7ec448018924c430fca853018fe85c94085
+    template: textures/building_texture_4.download
+    kind: download
+    source: https://assets.production.jabali.ai/cc61854b-b9f8-42ea-8415-4f6ed4b50607/8f3af55f-a556-44b4-a4d3-b95638bb4460
+  textures/ground_texture.png:
+    hash:
+      algorithm: sha256
+      value: 89cb44866f0385df14118700f5129e1480d3f691cb5d1d66b652edde0dc85f71
+    template: textures/ground_texture.download
+    kind: download
+    source: https://assets.production.jabali.ai/cc61854b-b9f8-42ea-8415-4f6ed4b50607/ccdb7d6b-9225-4c86-aefa-4583d489b778
+  textures/skybox.png:
+    hash:
+      algorithm: sha256
+      value: 81cf485e3e90685bdf6c16e7d5bc3f5bffcd97c90c29c3f81c2ceadd5ef0fe91
+    template: textures/skybox.download
+    kind: download
+    source: https://assets.production.jabali.ai/cc61854b-b9f8-42ea-8415-4f6ed4b50607/85b38f7c-229c-401d-9fcc-67a8ccb73551
+  json/car_colors.json:
+    hash:
+      algorithm: sha256
+      value: a8651ebad58f8415c0d074ca1feec749b3df72953859ad3a029f8463de775bd9
+    template: json/car_colors.json.jinja2
+    kind: template
+  json/character_colors.json:
+    hash:
+      algorithm: sha256
+      value: 073ff985e84c9685a7d14ff198a31a706db66f3b3c64b1d5e8081f498793e75d
+    template: json/character_colors.json.jinja2
+    kind: template
+  json/quests.json:
+    hash:
+      algorithm: sha256
+      value: 03eb20c4371c33541eb1b7870da699a1e3e10a8bdf30320b5c065ebe03f0dd70
+    template: json/quests.json.jinja2
+    kind: template
+  json/roof_colors.json:
+    hash:
+      algorithm: sha256
+      value: add1589449900025524bc59abb1f4d010b4e7e9badb29efd6a22b1686a56b9d2
+    template: json/roof_colors.json.jinja2
+    kind: template
+  materials/asphalt_material.tres:
+    hash:
+      algorithm: sha256
+      value: 296349b3c1994a2dc5d14bf8e18607dfe7bb913cad9080aff2d9632c49a2f0c9
+    template: materials/asphalt_material.tres.jinja2
+    kind: template
