@@ -422,8 +422,11 @@ func handle_double_click(button: Button, button_type: String, button_index: int)
 			"collectible":
 				# Purchase to basket (like U key)
 				var available_slot = find_available_button()
-				if available_slot != -1 and IsShop==false:
-					purchase_to_my_bucket(button_index, available_slot)
+				if available_slot != -1:
+					if IsShop==false:
+						purchase_to_my_bucket(button_index, available_slot)
+					else:
+						displayInfo.text = "Please make purchases using only the Buy button.\n Automated purchases are not permitted."
 				else:
 					displayInfo.text = "Inventory full! No space available."
 			
