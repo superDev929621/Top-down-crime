@@ -14,7 +14,7 @@ var output_data=[]
 func _ready():
 	GameUI = get_tree().get_first_node_in_group("game_ui")
 	load_data()
-	if randi_range(0,2)!=0:
+	if randi_range(0,3)!=0:
 		islock=false;
 	else:
 		islock=true

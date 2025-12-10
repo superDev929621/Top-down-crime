@@ -2,15 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rf8juqhstdtr"
+uid="uid://dki1jen16hb6d"
 path.s3tc="res://.godot/imported/black_man_hoodie_shoes.png-6d081ef0b919ff93b8ee3c25dfe2e2dd.s3tc.ctex"
 path.etc2="res://.godot/imported/black_man_hoodie_shoes.png-6d081ef0b919ff93b8ee3c25dfe2e2dd.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "1cbcd8a6d6dc1046560aee091e473bcb"
 }
 
 [deps]

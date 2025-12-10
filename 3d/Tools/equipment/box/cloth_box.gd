@@ -18,7 +18,7 @@ func _ready():
 	body_exited.connect(_on_body_exited)
 	# Hide label initially
 	load_data()
-	if randi_range(0,2)!=0:
+	if randi_range(0,3)!=0:
 		islock=false;
 	else:
 		islock=true

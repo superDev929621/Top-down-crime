@@ -14,7 +14,7 @@ class_name CharacterCustomization
 @onready var colors_container: VBoxContainer = $MarginContainer/HBoxContainer/RightPanel/VBoxContainer/ScrollContainer/ColorsContainer
 @onready var cancel_button: Button = $MarginContainer/HBoxContainer/RightPanel/VBoxContainer/ButtonsPanel/CancelButton
 @onready var confirm_button: Button = $MarginContainer/HBoxContainer/RightPanel/VBoxContainer/ButtonsPanel/ConfirmButton
-
+@export var Crosshair:CanvasLayer
 # Character data
 var available_characters: Array[Dictionary] = []
 var current_character_index: int = 0
@@ -40,7 +40,8 @@ func _ready() -> void:
 	
 	# Find the player
 	player = get_tree().get_first_node_in_group("player")
-	if not player:
+	Crosshair=get_tree().get_first_node_in_group("crosshair")
+	if not player or not Crosshair:
 		push_error("CharacterCustomization: Player not found")
 		return
 	
@@ -290,6 +291,7 @@ func _on_cancel() -> void:
 	get_tree().paused = false
 	# Restore mouse capture
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	Crosshair.visible=true
 	queue_free()
 
 
@@ -343,6 +345,7 @@ func _on_confirm() -> void:
 	get_tree().paused = false
 	# Restore mouse capture
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	Crosshair.visible=true
 	queue_free()
 
 

@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c53y4rih5wswj"
+uid="uid://maodp33snjjc"
 path.s3tc="res://.godot/imported/white_woman_shorts_body_normal.png-3a3dac902353d2f434194a80aa922fbc.s3tc.ctex"
 path.etc2="res://.godot/imported/white_woman_shorts_body_normal.png-3a3dac902353d2f434194a80aa922fbc.etc2.ctex"
 metadata={
@@ -26,7 +26,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://characters/woman_white_shorts/Woman_white_shorts_body_normal.png"
+roughness/src_normal="res://characters/characters/white_woman_shorts/white_woman_shorts_body_normal.png"
 process/fix_alpha_border=true
 process/premult_alpha=false
 process/normal_map_invert_y=false

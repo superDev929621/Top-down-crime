@@ -1,6 +1,6 @@
 [gd_resource type="ArrayMesh" load_steps=3 format=4 uid="uid://c30omkoeb1dkm"]
 
-[ext_resource type="Texture2D" uid="uid://nir7viw6bopa" path="res://characters/characters/man_young_shorts_tats/man_young_shorts_tats_hair.png" id="1_xo4dk"]
+[ext_resource type="Texture2D" uid="uid://55sn6afkmfs" path="res://characters/characters/man_young_shorts_tats/man_young_shorts_tats_hair.png" id="1_xo4dk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aoiit"]
 resource_name = "Ch42_Hair"

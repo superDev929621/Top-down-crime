@@ -573,11 +573,13 @@ func has_dead():
 func die():
 	if is_dead:
 		return
+	is_dead = true
+	
 	SoundManager.play_sound(SoundManager.SoundType.DIE, global_position, 1.0, 0.0, false, null)
 	if character_node:
 		character_node.set_death()
 	await get_tree().create_timer(1.0).timeout
-	is_dead = true
+
 	
 	if is_in_group("enemy"):
 		var Main = get_tree().current_scene

@@ -9,7 +9,7 @@ var ispickable = false
 var islock=false
 
 var data = [
-	{"id":6,"type":"gun","damage":11,"price":80,"auto_fire":false, "description":"TT-33 \n DMG: 11 \n Magazine Capacity: 8\n Reload Time: 1.8 \n Shoot Speed:0.6\n Bullet speed: 79"},
+	{"id":6,"type":"gun","damage":11,"price":80,"auto_fire":false, "description":"TT-33 \n DMG: 11 \n Magazine Capacity: 8\n Reload Time: 1.8 \n Shoot Speed:0.6\n Bullet speed: 79\n 9mm"},
 	{"type": "bullet", "id": 0,"price":15, "description": "9mm(TT-33)","size":"9mm","Capacity":8,"Amount":1,"refer_id":6}
 ]
 

@@ -19,7 +19,7 @@ func _ready():
 	load_data()
 	add_to_group("collects")
 	# Hide label initially
-	if randi_range(0,2)!=0:
+	if randi_range(0,3)!=0:
 		islock=false;
 	else:
 		islock=true

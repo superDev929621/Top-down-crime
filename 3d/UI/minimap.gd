@@ -86,7 +86,7 @@ func draw_player():
 			draw_texture(player_icon, player_pos - player_icon.get_size() / 2)
 			
 			# Draw player direction indicator
-			var direction = Vector2(-sin(player.rotation.y), -cos(player.rotation.y)) * 12
+			var direction = Vector2(sin(player.rotation.y), cos(player.rotation.y)) * 12
 			draw_line(player_pos, player_pos-direction, Color.GREEN, 2.0)
 
 func draw_enemies():

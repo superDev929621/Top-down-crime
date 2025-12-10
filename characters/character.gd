@@ -110,7 +110,6 @@ func load_and_apply_colors(character_data: Dictionary) -> bool:
 	# Apply the colors to the loaded character model
 	if selected_colors.size() < 1:
 		return false
-	print(selected_colors)
 	set_surface_colors(selected_colors)
 	return true
 

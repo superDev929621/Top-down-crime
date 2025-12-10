@@ -756,6 +756,11 @@ func set_grenade_position(grenade:Node3D):
 	target_position.y = 0
 	grenade.global_position=target_position
 
+func get_bullet_size_for_weapon(weapon_id: int)->String:
+	if weapon_id in weapon_data:
+		var bullet_type = weapon_data[weapon_id]["bullet_type"]
+		return bullet_type
+	return ""
 func get_bullet_count_for_weapon(weapon_id: int) -> int:
 	if weapon_id in weapon_data:
 		var bullet_type = weapon_data[weapon_id]["bullet_type"]

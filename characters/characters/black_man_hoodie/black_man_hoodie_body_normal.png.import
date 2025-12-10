@@ -2,15 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bms1rit6sujrm"
+uid="uid://dt78bl4otwqnf"
 path.s3tc="res://.godot/imported/black_man_hoodie_body_normal.png-4db6c05b51f07d96c60b73d130ac9b7d.s3tc.ctex"
 path.etc2="res://.godot/imported/black_man_hoodie_body_normal.png-4db6c05b51f07d96c60b73d130ac9b7d.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "e3f6f2897bacd2776ce280fd456737d7"
 }
 
 [deps]
@@ -29,7 +26,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://characters/man_black_hoodie/Male_black_hoodie_6.png"
+roughness/src_normal="res://characters/characters/black_man_hoodie/black_man_hoodie_body_normal.png"
 process/fix_alpha_border=true
 process/premult_alpha=false
 process/normal_map_invert_y=false

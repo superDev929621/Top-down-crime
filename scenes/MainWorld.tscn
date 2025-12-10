@@ -82,7 +82,7 @@ visible = false
 [node name="Victory" parent="UI" instance=ExtResource("6_b1iiw")]
 visible = false
 
-[node name="Crosshair" parent="UI" instance=ExtResource("7_fnyvv")]
+[node name="Crosshair" parent="UI" groups=["crosshair"] instance=ExtResource("7_fnyvv")]
 
 [node name="GameUI" parent="UI" instance=ExtResource("8_wkkxk")]
 visible = false
@@ -294,7 +294,7 @@ shape = SubResource("BoxShape3D_1")
 script = ExtResource("21_7ekyf")
 enemy_scene = ExtResource("22_dmyc2")
 spawn_locations = [NodePath("pos2"), NodePath("pos3"), NodePath("pos4"), NodePath("pos5"), NodePath("pos6"), NodePath("pos7"), NodePath("pos8"), NodePath("pos9"), NodePath("pos10"), NodePath("pos11"), NodePath("pos12"), NodePath("pos13"), NodePath("pos14"), NodePath("pos15"), NodePath("pos16"), NodePath("pos17"), NodePath("pos18"), NodePath("pos19"), NodePath("pos20"), NodePath("pos21"), NodePath("pos22"), NodePath("pos23"), NodePath("pos24"), NodePath("pos25"), NodePath("pos26"), NodePath("pos27"), NodePath("pos28"), NodePath("pos29"), NodePath("pos30"), NodePath("pos31")]
-respawn_delay = 1.0
+max_enemies = 10
 
 [node name="pos2" type="Node3D" parent="Gameworld/enemy_spawner"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.4315, 0, -58.6234)

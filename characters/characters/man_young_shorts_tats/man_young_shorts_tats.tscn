@@ -40,7 +40,7 @@
 [ext_resource type="Material" uid="uid://b1uehtilwg7mu" path="res://3d/duck/clothes/Clothes_LV5_3.res" id="18_mmkch"]
 [ext_resource type="Texture2D" uid="uid://cenxaftdgp2sm" path="res://3d/duck/clothes/Grenade_One_0.png" id="19_awdlp"]
 [ext_resource type="Animation" uid="uid://qm5gr382x65b" path="res://characters/anims/pistol_pack/pistol run arc left.res" id="19_ng5io"]
-[ext_resource type="Animation" uid="uid://1d0snyup3htu" path="res://characters/anims/unarmed_pack/running.res" id="19_pt34c"]
+[ext_resource type="Animation" uid="uid://dxm5xt55v1vh7" path="res://characters/anims/unarmed_pack/running.res" id="19_pt34c"]
 [ext_resource type="Animation" uid="uid://dceh3meqvmxk7" path="res://characters/anims/unarmed_pack/walking.res" id="20_a8fwa"]
 [ext_resource type="Animation" uid="uid://c3phdqhcbksho" path="res://characters/anims/pistol_pack/pistol run arc right.res" id="20_dfgqe"]
 [ext_resource type="Texture2D" uid="uid://c6h8lrxtocmc4" path="res://3d/duck/clothes/Grenade_Smoke_0.png" id="20_uomyw"]
@@ -1615,7 +1615,7 @@ transform = Transform3D(-0.0590169, 0.438934, -0.0181252, -0.187096, -0.00316607
 visible = false
 
 [node name="Stg-77" parent="Skeleton3D/weapon_attachment" instance=ExtResource("5_xvlwb")]
-transform = Transform3D(-0.0328556, 0.601727, -0.162736, -0.0708161, 0.124928, 0.714579, 0.386911, 0.0739628, 0.11697, 0.0625471, 0.102394, 0.0221934)
+transform = Transform3D(-0.0328556, 0.601727, -0.162736, -0.0708162, 0.124928, 0.714579, 0.386911, 0.0739629, 0.11697, 0.0625471, 0.102394, 0.0221934)
 visible = false
 
 [node name="Sv-98" parent="Skeleton3D/weapon_attachment" instance=ExtResource("6_p46yf")]

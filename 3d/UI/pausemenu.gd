@@ -6,23 +6,29 @@ signal quit_game
 
 @onready var resume_button: Button = $Panel/VBoxContainer/ResumeButton
 @onready var main_menu_button: Button = $Panel/VBoxContainer/MainMenuButton
-@onready var quit_button: Button = $Panel/VBoxContainer/QuitButton
-
+@onready var custom_button: Button = $Panel/VBoxContainer/Custom_Character_Btn
+@export var Character_Setting_Panel:CanvasLayer;
+var custom_control:Control=null
 func _ready():
-	# Connect button signals
+	Character_Setting_Panel = get_tree().get_first_node_in_group("Characterpanel")
 	if resume_button:
 		resume_button.pressed.connect(_on_resume_pressed)
 	if main_menu_button:
 		main_menu_button.pressed.connect(_on_main_menu_pressed)
-	if quit_button:
-		quit_button.pressed.connect(_on_quit_pressed)
+	if custom_button:
+		custom_button.pressed.connect(_on_quit_pressed)
 
 func _on_resume_pressed():
-	print("resume")
 	resume_game.emit()
 
 func _on_main_menu_pressed():
 	return_to_main_menu.emit()
 
 func _on_quit_pressed():
-	quit_game.emit()
+	visible=false
+	var character_resource := "res://characters/character_customization.tscn"
+	if not ResourceLoader.exists(character_resource):
+		push_error("CharacterCustomization: Character resource not found: " + character_resource)
+		return
+	custom_control = load(character_resource).instantiate()
+	Character_Setting_Panel.add_child(custom_control)

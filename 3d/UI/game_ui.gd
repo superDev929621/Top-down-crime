@@ -280,10 +280,12 @@ func update_bullet_amount_display(slot_index: int, gun_id: int):
 	
 	# Get or create bullet amount label
 	var bullet_label = button.get_node_or_null("bullet_amount")
+	var bullet_size=""
 	# Get bullet amount from player
 	var bullet_amount = get_bullet_amount_for_gun(gun_id)
-	
-	bullet_label.text = str(player.get_temp_capacity(gun_id))+"/"+str(bullet_amount)
+	if player and player.has_method("get_bullet_size_for_weapon"):
+		bullet_size=player.get_bullet_size_for_weapon(gun_id)
+	bullet_label.text = str(player.get_temp_capacity(gun_id))+"/"+str(bullet_amount)+" ("+bullet_size+")"
 		
 func find_available_static_equipment_slot() -> int:
 	# Look for empty slot in Static_Equipment

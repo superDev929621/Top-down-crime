@@ -1,4 +1,4 @@
-[gd_scene load_steps=66 format=3 uid="uid://jtl1xfymweof"]
+[gd_scene load_steps=64 format=3 uid="uid://jtl1xfymweof"]
 
 [ext_resource type="PackedScene" uid="uid://cgvaxs6tetf5y" path="res://3d/UI/CircleProgressBar.tscn" id="1_0grsi"]
 [ext_resource type="FontFile" uid="uid://deaq2kolkyih3" path="res://3d/UI/Xolonium-Bold.ttf" id="1_82xpp"]
@@ -25,9 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://bbnn6gw5m1kx0" path="res://icons/key/5.png" id="12_r617c"]
 [ext_resource type="Texture2D" uid="uid://ch130fl6upj6g" path="res://icons/map.png" id="14_j02em"]
 [ext_resource type="Texture2D" uid="uid://cnsyokd8o0bgt" path="res://icons/Screenshot_1.png" id="15_3dk6j"]
-[ext_resource type="Texture2D" uid="uid://cno6aqvsxrq0x" path="res://icons/Screenshot_2.png" id="16_g7rd5"]
 [ext_resource type="Texture2D" uid="uid://bq1o068f7q0mq" path="res://icons/reload.png" id="16_pqd0r"]
-[ext_resource type="Texture2D" uid="uid://d0eupnvqikpfx" path="res://icons/Screenshot_3.png" id="17_ptnku"]
 [ext_resource type="Texture2D" uid="uid://e1iejx4t8u5h" path="res://icons/Screenshot_4.png" id="18_j02em"]
 [ext_resource type="Texture2D" uid="uid://u772ilqfwkqq" path="res://icons/Screenshot_5.png" id="19_cm37c"]
 
@@ -3433,7 +3431,7 @@ alignment = 1
 layout_mode = 2
 
 [node name="Button" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(80, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -3480,7 +3478,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button2" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(80, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -3527,7 +3525,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button3" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(80, 60)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -3574,7 +3572,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button4" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(80, 60)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -3624,7 +3622,7 @@ vertical_alignment = 1
 layout_mode = 2
 
 [node name="Button5" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(80, 60)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -3671,7 +3669,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button6" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(80, 60)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -3718,7 +3716,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button7" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(80, 60)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -3765,7 +3763,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button8" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(80, 60)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -4008,33 +4006,7 @@ size_flags_horizontal = 3
 texture = ExtResource("15_3dk6j")
 expand_mode = 2
 
-[node name="TextureRect2" type="TextureRect" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-texture = ExtResource("16_g7rd5")
-expand_mode = 2
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer2"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.835294, 1, 0, 1)
-theme_override_fonts/font = ExtResource("1_82xpp")
-theme_override_font_sizes/font_size = 28
-text = " - Shop"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer2"]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer2/HBoxContainer"]
-custom_minimum_size = Vector2(0, 200)
-layout_mode = 2
-size_flags_horizontal = 3
-texture = ExtResource("17_ptnku")
-expand_mode = 2
-
-[node name="TextureRect2" type="TextureRect" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer2/HBoxContainer"]
+[node name="TextureRect3" type="TextureRect" parent="Panel/VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer2/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("18_j02em")
