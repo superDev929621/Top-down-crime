@@ -3,7 +3,7 @@ extends CanvasLayer
 @onready var progress_bar: ProgressBar = $Panel/VBoxContainer/ProgressBar
 @onready var percentage_label: Label = $Panel/VBoxContainer/Label
 
-var max_value: float = 20.0  # 20 seconds total
+var max_value: float = 5.0  # 20 seconds total
 var current_value: float = 0.0
 var is_active: bool = false
 
@@ -13,7 +13,7 @@ func _ready():
 	progress_bar.value = 0
 	update_percentage()
 
-func start_loading(total_seconds: float = 20.0):
+func start_loading(total_seconds: float = 5.0):
 	max_value = total_seconds
 	current_value = 0.0
 	progress_bar.max_value = max_value
