@@ -9,7 +9,7 @@ extends Control
 
 # Manual map area configuration - set these in the inspector
 @export var map_world_center: Vector3 = Vector3(0, 0, 0)  # Center of your 500x500 area
-@export var map_world_size: Vector2 = Vector2(600, 600)   # Size of your play area
+@export var map_world_size: Vector2 = Vector2(500, 500)   # Size of your play area
 
 var player: CharacterBody3D
 var enemies: Array[Node] = []

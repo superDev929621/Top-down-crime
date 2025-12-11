@@ -3,7 +3,7 @@ extends CanvasLayer
 @onready var progress_bar: ProgressBar = $Panel/VBoxContainer/ProgressBar
 @onready var percentage_label: Label = $Panel/VBoxContainer/Label
 
-var max_value: float = 5.0  # 20 seconds total
+var max_value: float = 5.0  # 1 seconds total
 var current_value: float = 0.0
 var is_active: bool = false
 
