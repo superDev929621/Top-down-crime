@@ -40,6 +40,10 @@ var current_cloth:int=-1
 @export var cloth_arr:Array[Node3D]=[]
 @export var cap_arr:Array[Node3D]=[]
 
+static var anim_library_names: Array[String] = []
+static var anim_libraries: Array[AnimationLibrary] = []
+
+
 static func get_character_for_role(behavior_name: String) -> Dictionary:
 	var character_dict = CommonFunctions.get_json_dict("res://json/characters.json")
 	if !character_dict:
@@ -114,13 +118,32 @@ func load_and_apply_colors(character_data: Dictionary) -> bool:
 	return true
 
 
+## Dynamically loads all animation .res files from res://characters/anims/ directory.
+## Creates animation libraries based on subfolder names and adds animations to them.
+## Skips animations and libraries that already exist in the AnimationPlayer.
+## Uses ResourceLoader system for proper resource management.
 func load_animations() -> void:
-	"""
-	Dynamically loads all animation .res files from res://characters/anims/ directory.
-	Creates animation libraries based on subfolder names and adds animations to them.
-	Skips animations and libraries that already exist in the AnimationPlayer.
-	Uses ResourceLoader system for proper resource management.
-	"""
+	if anim_library_names.size() > 0: # Use cached anim libraries to avoid searching the file system again. 
+		for i in anim_library_names.size():
+			var library_name: String = anim_library_names[i]
+			var new_anim_library: AnimationLibrary = anim_libraries[i] # Cached animation library
+			var old_anim_library: AnimationLibrary # This character's animation library with the same name
+			if animation_player.has_animation_library(library_name):
+				old_anim_library = animation_player.get_animation_library(library_name)
+			else:
+				old_anim_library = AnimationLibrary.new()
+				animation_player.add_animation_library(library_name, old_anim_library)
+			
+			# Ensure that this animation library has all of the animations in the cached library.
+			for anim_name in new_anim_library.get_animation_list():
+				if old_anim_library.has_animation(anim_name):
+					continue
+				
+				var anim: Animation = new_anim_library.get_animation(anim_name)
+				var new_anim: Animation = anim.duplicate() # Duplicate so we’re not sharing the same resource
+				old_anim_library.add_animation(anim_name, new_anim)
+		return
+	
 	var anims_path := "res://characters/anims/"
 	
 	# Get all subdirectories in the anims folder using DirAccess
@@ -149,6 +172,8 @@ func load_animations() -> void:
 		
 		# Load all .res animation files from this subfolder
 		_load_animations_from_folder(folder_path, anim_library, library_name)
+		anim_library_names.append(library_name)
+		anim_libraries.append(anim_library)
 
 
 func _load_animations_from_folder(folder_path: String, library: AnimationLibrary, library_name: String) -> void:

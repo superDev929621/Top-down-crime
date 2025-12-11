@@ -26,10 +26,6 @@ SoundManager="*res://scenes/SoundManager.tscn"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/virtual_joystick/plugin.cfg")
-
 [global_group]
 
 player=""
