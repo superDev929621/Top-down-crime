@@ -205,7 +205,6 @@ func handle_state_machine(delta):
 	if is_avoiding_obstacle and current_state != State.DODGE:
 		handle_obstacle_avoidance_state(delta, distance_to_player, can_see_player)
 		return
-	
 	match current_state:
 		State.IDLE:
 			handle_idle_state(delta, distance_to_player, can_see_player)
@@ -237,6 +236,7 @@ func handle_idle_state(delta, distance_to_player: float, can_see_player: bool):
 	velocity = Vector3.ZERO
 	
 	# Start chasing when player is in detection range
+	character_node.transition_to(character_node.States.IDLE)
 	if distance_to_player <= detection_range:
 		current_state = State.CHASE
 
@@ -253,7 +253,7 @@ func handle_chase_state(delta, distance_to_player: float, can_see_player: bool):
 	
 	# Apply obstacle avoidance
 	direction = apply_obstacle_avoidance(direction)
-	
+	character_node.transition_to(character_node.States.RUN)
 	# Use sprint speed when chasing
 	velocity = velocity.move_toward(direction * sprint_speed, acceleration * delta)
 	
@@ -447,19 +447,13 @@ func update_animations():
 		return
 	match current_state:
 		State.DODGE:
-			character_node.transition_to(character_node.States.JUMP)
+			character_node.transition_to(character_node.States.RUN)
 		State.CHASE:
 			character_node.transition_to(character_node.States.RUN)
 		State.ATTACK:
-			if velocity.length() > 0.1:
-				character_node.transition_to(character_node.States.ATTACK)
-			else:
-				character_node.transition_to(character_node.States.RUN)
+			character_node.transition_to(character_node.States.RUN)
 		State.INVESTIGATE:
-			if velocity.length() > 0.1:
-				character_node.transition_to(character_node.States.RUN)
-			else:
-				character_node.transition_to(character_node.States.RUN)
+			character_node.transition_to(character_node.States.RUN)
 		_:
 			character_node.transition_to(character_node.States.RUN)
 	
@@ -578,9 +572,7 @@ func die():
 	SoundManager.play_sound(SoundManager.SoundType.DIE, global_position, 1.0, 0.0, false, null)
 	if character_node:
 		character_node.set_death()
-	await get_tree().create_timer(1.0).timeout
-
-	
+	await get_tree().create_timer(1).timeout
 	if is_in_group("enemy"):
 		var Main = get_tree().current_scene
 		if Main and Main.has_method("record_enemy_kill"):

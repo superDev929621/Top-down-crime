@@ -16,7 +16,7 @@ func _ready():
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	load_data()
-	if randi_range(0,3)!=0:
+	if randi_range(0,4)!=0:
 		islock=false;
 	else:
 		islock=true
@@ -61,7 +61,7 @@ func get_random_food_items() -> Array:
 	if islock:
 		random_array=data.slice(0,data.size()/2)
 		random_array.shuffle()
-		random_data=random_array.slice(0,1)
+		random_data=random_array.slice(0,2)
 	else:
 		random_array=data.slice(data.size()/2,data.size())
 		random_array.shuffle()

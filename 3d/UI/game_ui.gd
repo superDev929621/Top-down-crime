@@ -637,12 +637,11 @@ func add_to_toolbar(basket_index: int):
 	
 	# Apply item to player based on type
 	if apply_item_to_player(item_type, item_id, item):
-		# Item successfully applied to player, now remove from basket
-		if player and player.has_method("create_equip_flash"):
-			player.create_equip_flash()
-		
-		remove_from_basket(basket_index)
-		displayInfo.text = "Item applied to player: " + item.get("description", "")
+		if item_type!="tool":
+			remove_from_basket(basket_index)
+			displayInfo.text = "Item applied to player: " + item.get("description", "")
+		else:
+			displayInfo.text = "This item cannot be equipped by player."
 	else:
 		displayInfo.text = "Failed to apply item to player!"
 

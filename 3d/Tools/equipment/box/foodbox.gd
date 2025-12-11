@@ -14,7 +14,7 @@ func _ready():
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	load_data()
-	if randi_range(0,3)!=0:
+	if randi_range(0,4)!=0:
 		islock=false;
 	else:
 		islock=true

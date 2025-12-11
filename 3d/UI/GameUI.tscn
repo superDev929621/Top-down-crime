@@ -3431,7 +3431,7 @@ alignment = 1
 layout_mode = 2
 
 [node name="Button" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -3476,9 +3476,10 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_wsh7r")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button2" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -3525,7 +3526,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button3" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -3572,7 +3573,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button4" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -3622,7 +3623,7 @@ vertical_alignment = 1
 layout_mode = 2
 
 [node name="Button5" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -3669,7 +3670,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button6" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -3716,7 +3717,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button7" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
@@ -3763,7 +3764,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button8" type="Button" parent="VBoxContainer/BottomBar/VBoxContainer/HBoxContainer2"]
-custom_minimum_size = Vector2(80, 80)
+custom_minimum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 5
 size_flags_vertical = 4
