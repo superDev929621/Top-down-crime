@@ -112,6 +112,7 @@ func on_face_change():
 func return_base():
 	if target_position:
 		var global_position = target_position.global_position
+		CommonFunctions.set_temp_location(player.global_position)
 		player_parent.global_position = global_position
 		player.global_position=global_position
 		player.set_paused(true)
@@ -369,12 +370,6 @@ func apply_difficulty_config():
 	#print("Applied difficulty config to game systems")
 
 func return_to_main_menu_from_pause():
-	# Resume game first to avoid issues with paused tree
-	get_tree().paused = false
-	#is_game_paused = false
-	
-	# Then return to main menu
-	#return_to_main_menu()
 	get_tree().reload_current_scene()
 
 func return_to_main_menu():

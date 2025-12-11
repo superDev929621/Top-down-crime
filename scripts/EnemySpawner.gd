@@ -107,7 +107,7 @@ func spawn_enemy_at_location(position: Vector3):
 	
 	var enemy = enemy_scene.instantiate()
 	get_parent().add_child(enemy)
-	enemy.global_position = position
+	enemy.global_position = position+Vector3(0,1,0)
 	
 	# Apply difficulty settings
 	if enemy.has_method("set_difficulty_multipliers"):

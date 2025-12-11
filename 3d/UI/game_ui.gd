@@ -528,8 +528,8 @@ func _input(event: InputEvent) -> void:
 					displayInfo.text = "Inventory full! No space available."
 		
 		elif event.keycode == KEY_X:
-			if current_static_equipment_selected != -1:
-				remove_from_static_equipment(current_static_equipment_selected)
+			#if current_static_equipment_selected != -1:
+				#remove_from_static_equipment(current_static_equipment_selected)
 			if current_busket_selected != -1:
 				remove_from_basket(current_busket_selected)
 			elif current_collectible_selected != -1:
@@ -595,7 +595,7 @@ func remove_from_static_equipment(slot_index: int):
 		# Clear bullet amount label
 		var bullet_label = button.get_node_or_null("bullet_amount")
 		if bullet_label:
-			bullet_label.queue_free()
+			bullet_label.visible=false
 		
 		# Clear selection highlight
 		clear_button_selection(button)
@@ -836,7 +836,7 @@ func _on_busket_button_pressed(button_index: int):
 			if item and not item.is_empty():
 				sell_button.disabled=false
 				ApplyBtn.disabled=false
-				displayInfo.text = "Inventory: " + item.get("description", "Inventory Item")
+				displayInfo.text = "Inventory: " + item.get("description", "Inventory Item")+"\n$"+str(item.get("price",0))
 			else:
 				sell_button.disabled=true
 				ApplyBtn.disabled=true
@@ -886,7 +886,7 @@ func _on_collectible_button_pressed(button_index: int):
 					displayInfo.text = "Shop: " + item.get("description", "")+": $"+str(item.get("price",0))
 				else:
 					PurchaseBtn.disabled=false
-					displayInfo.text = "Shop: " + item.get("description", "")
+					displayInfo.text = "Shop: " + item.get("description", "")+"\n$"+str(item.get("price",0))
 			else:
 				PurchaseBtn.disabled=true
 				displayInfo.text = "Empty slot - no item available"
@@ -980,7 +980,7 @@ func change_texture(index: int, collect_type: String, collect_id: int, purchase_
 		"tool":
 			texture_path = "res://icons/equipment/%d.png" % collect_id
 		"money":
-			texture_path = "res://icons/equipment/%d.png" % collect_id
+			texture_path = "res://icons/currency/%d.png" % collect_id
 		"key":
 			texture_path = "res://icons/key/%d.png" % collect_id
 		_:

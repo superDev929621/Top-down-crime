@@ -236,7 +236,6 @@ func handle_idle_state(delta, distance_to_player: float, can_see_player: bool):
 	velocity = Vector3.ZERO
 	
 	# Start chasing when player is in detection range
-	character_node.transition_to(character_node.States.IDLE)
 	if distance_to_player <= detection_range:
 		current_state = State.CHASE
 
@@ -446,6 +445,8 @@ func update_animations():
 	if not character_node:
 		return
 	match current_state:
+		State.IDLE:
+			character_node.transition_to(character_node.States.RUN)
 		State.DODGE:
 			character_node.transition_to(character_node.States.RUN)
 		State.CHASE:
@@ -456,7 +457,7 @@ func update_animations():
 			character_node.transition_to(character_node.States.RUN)
 		_:
 			character_node.transition_to(character_node.States.RUN)
-	
+
 func fire_gun():
 	if not can_fire or not is_instance_valid(player_target):
 		return

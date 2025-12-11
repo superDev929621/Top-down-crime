@@ -550,14 +550,15 @@ func handle_mouse_click():
 		click_count = 0  # Reset after handling double click
 
 
-
+var preserve_location=Vector3.ZERO
 func open_box():
 	character_node.transition_to(character_node.States.IDLE)
 	if enable_next:
 		parent = get_parent()
 		if parent:
 			is_paused=false
-			parent.position=Vector3(0,0,0)
+			parent.position=CommonFunctions.temp_location
+			global_position=CommonFunctions.temp_location
 	else:
 		if active_box and active_box.has_method("interact") and active_box.has_method("get_key_type"):
 			if active_box.islock:
@@ -943,7 +944,7 @@ func handle_movement(delta: float) -> void:
 
 	# --- 5. JUMP ---
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = 5
+		velocity.y = 7
 		character_node.transition_to(Character.States.JUMP)
 
 	 #--- 6. SEND CLEAN ANIMATION DIRECTION ---

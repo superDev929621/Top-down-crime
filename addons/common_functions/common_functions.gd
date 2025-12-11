@@ -10,8 +10,13 @@ static var game_host: String = "" # app, web, editor
 static var game_device: String = "" # web_ios, web_ipados
 static var show_on_screen_controls: bool = true # Can be overridden to false from iOS App.
 static var is_demo_flag: bool = false # If this is a demo token we'll let them play for limited time without saving LLM context.
+static var temp_location:Vector3=Vector3.ZERO
 
 
+
+static func set_temp_location(location:Vector3):
+	temp_location=location
+	
 ## Converts a string to integer representation. Very useful for saving String keys.
 static func hash_str(string_to_hash: String):
 	const offset_basis: int = 2166136261

@@ -672,6 +672,7 @@ vertical_alignment = 1
 autowrap_mode = 1
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/MediumBar/quest"]
+visible = false
 layout_mode = 2
 
 [node name="Label2" type="Label" parent="VBoxContainer/MediumBar/quest/HBoxContainer3"]
@@ -3394,6 +3395,10 @@ custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 alignment = 1
 
+[node name="Label2" type="Label" parent="VBoxContainer/BottomBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="HealthBar" parent="VBoxContainer/BottomBar" instance=ExtResource("2_secff")]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
@@ -3824,7 +3829,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_dy1gr")
-expand_mode = 2
+expand_mode = 4
 stretch_mode = 5
 
 [node name="Button10" type="Button" parent="VBoxContainer/BottomBar"]
@@ -3846,7 +3851,7 @@ texture = ExtResource("14_j02em")
 stretch_mode = 3
 
 [node name="Fire_button" type="Button" parent="VBoxContainer/BottomBar"]
-custom_minimum_size = Vector2(120, 120)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 flat = true
 
@@ -3858,10 +3863,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("8_e7xm4")
-expand_mode = 2
+expand_mode = 4
 
 [node name="Reload_button" type="Button" parent="VBoxContainer/BottomBar"]
-custom_minimum_size = Vector2(120, 120)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 flat = true
 
@@ -3873,7 +3878,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("16_pqd0r")
-expand_mode = 2
+expand_mode = 4
+
+[node name="Label" type="Label" parent="VBoxContainer/BottomBar"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Virtual Joystick" parent="." instance=ExtResource("7_rkc1t")]
 visible = false
