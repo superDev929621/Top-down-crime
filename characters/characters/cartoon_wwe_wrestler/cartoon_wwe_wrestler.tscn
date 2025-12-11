@@ -1548,6 +1548,7 @@ bone_idx = 40
 
 [node name="AK-47" parent="Skeleton3D/weapon_attachment" instance=ExtResource("3_qu561")]
 transform = Transform3D(-0.000490455, 0.00193781, 6.57156e-05, 0.00193135, 0.000482268, 0.000193181, 0.000171329, 0.000110833, -0.00198957, -0.00182606, 0.276507, 0.0270396)
+visible = false
 
 [node name="Tt-33" parent="Skeleton3D/weapon_attachment" instance=ExtResource("4_a72f7")]
 transform = Transform3D(0.00229024, 0.147311, -0.0116124, -0.03702, 0.0106553, 0.158127, 0.114218, 0.000499771, 0.0514846, 0.0305499, 0.0933076, 0.0234465)
